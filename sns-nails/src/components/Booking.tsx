@@ -42,13 +42,13 @@ export default function Booking({ sel, setSel }: Props) {
           <p className="eyebrow">Appointments</p>
           <h2 className="t-h2 mt-4">Request your <span className="accent">moment</span></h2>
           <p className="t-lede mt-6">Choose your services and a preferred time. Sending opens your SMS app with a ready-to-send message to the salon.</p>
-          <div className="mt-8 rounded-3xl border border-blush/50 bg-blush/10 p-5 text-[14px] leading-relaxed">
+          <div className="mt-8 rounded-3xl border border-accent/50 bg-accent/10 p-5 text-[14px] leading-relaxed">
             <strong className="font-medium">Please note:</strong> this is an appointment <em>request</em>. We don't show live availability. Your time is only booked once the salon confirms by text or call.
           </div>
           <a href={`tel:${business.phone}`} className="btn-light mt-8 w-full sm:w-auto">Call {business.phoneDisplay}</a>
         </div>
 
-        <form onSubmit={submit} noValidate className="rounded-[2rem] border border-espresso/10 bg-white/50 p-5 shadow-[0_30px_60px_-40px_rgba(73,51,44,.35)] sm:p-9" data-reveal style={{ ['--d' as string]: '150ms' }}>
+        <form onSubmit={submit} noValidate className="rounded-[2rem] border border-ink/10 bg-surface p-5 shadow-[0_30px_60px_-40px_rgba(73,51,44,.35)] sm:p-9" data-reveal style={{ ['--d' as string]: '150ms' }}>
           <label className="block">
             <span className="eyebrow">Your name</span>
             <input className="field mt-2" value={name} onChange={(e) => setName(e.target.value)} autoComplete="given-name" placeholder="First name" aria-invalid={err('name')} />
@@ -59,14 +59,14 @@ export default function Booking({ sel, setSel }: Props) {
             <legend className="eyebrow">Services</legend>
             {categories.map((c) => (
               <div key={c.id} className="mt-3">
-                <p className="mb-2 text-[12px] text-espresso/55">{c.title}</p>
+                <p className="mb-2 text-[12px] text-ink/55">{c.title}</p>
                 <div className="flex flex-wrap gap-2">
                   {c.items.map((s) => {
                     const on = !!sel[s.id]
                     return (
                       <button type="button" key={s.id} onClick={() => toggle(s.id)} aria-pressed={on}
-                        className={`min-h-[40px] rounded-full border px-4 py-2 text-[13px] transition ${on ? 'border-espresso bg-espresso text-ivory' : 'border-espresso/15 hover:border-rose'}`}>
-                        {s.name} <span className={on ? 'text-blush' : 'text-espresso/50'}>${s.price}{sel[s.id] > 1 ? ` ×${sel[s.id]}` : ''}</span>
+                        className={`min-h-[40px] rounded-full border px-4 py-2 text-[13px] transition ${on ? 'border-ink bg-ink text-base' : 'border-ink/15 hover:border-rose'}`}>
+                        {s.name} <span className={on ? 'text-accent' : 'text-ink/50'}>${s.price}{sel[s.id] > 1 ? ` ×${sel[s.id]}` : ''}</span>
                       </button>
                     )
                   })}
@@ -91,21 +91,21 @@ export default function Booking({ sel, setSel }: Props) {
               {err('time') && <span className="mt-1 block text-sm text-rose">Pick a time.</span>}
             </label>
           </div>
-          {slots.some((s) => s.late) && <p className="mt-2 text-[12px] text-espresso/55">* Appointments from {fmtHour(afterHoursFrom)} are subject to terms and conditions.</p>}
+          {slots.some((s) => s.late) && <p className="mt-2 text-[12px] text-ink/55">* Appointments from {fmtHour(afterHoursFrom)} are subject to terms and conditions.</p>}
 
           <label className="mt-7 block">
             <span className="eyebrow">Notes (optional)</span>
             <textarea className="field mt-2 min-h-[96px] resize-y" value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Design ideas, nail length, inspiration…" />
           </label>
 
-          <div className="mt-8 flex flex-col items-stretch justify-between gap-5 border-t border-espresso/10 pt-6 sm:flex-row sm:items-center">
+          <div className="mt-8 flex flex-col items-stretch justify-between gap-5 border-t border-ink/10 pt-6 sm:flex-row sm:items-center">
             <div>
               <p className="eyebrow">Estimated total</p>
-              <p className="h-display mt-1 text-5xl" aria-live="polite">${est}<span className="ml-1 text-base text-espresso/50">AUD</span></p>
+              <p className="h-display mt-1 text-5xl" aria-live="polite">${est}<span className="ml-1 text-[16px] text-ink/50">AUD</span></p>
             </div>
             <button type="submit" className="btn-dark">Send request by SMS</button>
           </div>
-          <p className="mt-4 text-[12px] italic text-espresso/55">{priceNote}</p>
+          <p className="mt-4 text-[12px] italic text-ink/55">{priceNote}</p>
         </form>
       </div>
     </section>

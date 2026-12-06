@@ -17,7 +17,7 @@ export default function Loader({ onDone }: { onDone: () => void }) {
   }, [onDone])
   if (gone) return null
   return (
-    <div aria-hidden className={`curtain fixed inset-0 z-[100] flex items-center justify-center bg-ivory ${out ? 'out' : ''}`}>
+    <div aria-hidden className={`curtain fixed inset-0 z-[100] flex items-center justify-center bg-base ${out ? 'out' : ''}`}>
       <div className="w-[min(72vw,360px)]">
         <Logo animate />
         <p className="rise mt-6 text-center text-[10px] uppercase tracking-[.5em] text-rose" style={{ ['--d' as string]: '.6s' }}>Kalkallo · Melbourne</p>

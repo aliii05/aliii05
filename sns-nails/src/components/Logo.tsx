@@ -1,7 +1,7 @@
 type Props = { className?: string; animate?: boolean; tone?: string; accent?: string }
 
 /** SNS Nails wordmark: legible serif "SNS" with a handwritten "Nails" accent. Pure SVG + web fonts. */
-export default function Logo({ className = '', animate = false, tone = '#49332C', accent = '#A77C69' }: Props) {
+export default function Logo({ className = '', animate = false, tone = '#FAF6F2', accent = '#D3A3AC' }: Props) {
   return (
     <svg viewBox="0 0 360 150" className={className} role="img" aria-label="SNS Nails">
       <text x="186" y="80" textAnchor="middle" fontFamily="'Cormorant Garamond', Georgia, serif" fontWeight="500"

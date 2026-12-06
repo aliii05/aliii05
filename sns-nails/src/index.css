@@ -3,29 +3,31 @@
 @tailwind utilities;
 
 :root { --ease: cubic-bezier(.22,.8,.24,1); }
-html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
-body { @apply bg-ivory text-espresso font-sans antialiased; font-weight: 300; }
-::selection { background: #D3A3AC; color: #FAF6F2; }
+html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; color-scheme: dark; }
+body { @apply bg-base text-ink font-sans antialiased; font-weight: 400; }
+::selection { background: #D3A3AC; color: #130E0C; }
 
 /* Subtle paper grain — a tiny inline SVG, no image request */
 .grain::before {
-  content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 60; opacity: .05; mix-blend-mode: multiply;
+  content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 60; opacity: .07; mix-blend-mode: soft-light;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 @layer components {
-  .eyebrow { @apply font-sans text-[11px] uppercase tracking-[.32em] text-rose; }
-  .h-display { @apply font-serif font-normal leading-[.95] tracking-[-.01em]; }
+  .eyebrow { @apply font-sans text-[11px] font-semibold uppercase tracking-[.28em] text-rose; }
+  .h-display { @apply font-sans font-extrabold leading-[.95] tracking-[-.035em]; }
   /* One type scale used everywhere */
-  .t-h1 { @apply h-display text-[clamp(3.2rem,9vw,7.4rem)]; }
+  .t-h1 { @apply h-display text-[clamp(2.6rem,7vw,5.6rem)]; }
+  .t-mega { @apply h-display uppercase leading-[.82] tracking-[-.045em] text-[clamp(3.6rem,17vw,15rem)]; }
   .t-h2 { @apply h-display text-[clamp(2.6rem,6vw,4.6rem)]; }
   .t-h3 { @apply h-display text-4xl sm:text-5xl; }
-  .t-lede { @apply text-[17px] leading-relaxed text-espresso/75; }
-  .accent { @apply font-script font-normal not-italic text-rose text-[1.08em] leading-[.8]; }
-  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-[13px] uppercase tracking-[.18em] transition duration-500 min-h-[48px]; }
-  .btn-dark { @apply btn bg-espresso text-ivory hover:bg-rose; }
-  .btn-light { @apply btn border border-espresso/25 text-espresso hover:border-espresso hover:bg-espresso hover:text-ivory; }
-  .field { @apply w-full rounded-2xl border border-espresso/15 bg-ivory/70 px-4 py-3.5 text-[15px] text-espresso outline-none transition placeholder:text-espresso/40 focus:border-rose focus:ring-2 focus:ring-blush/30; }
+  .t-lede { @apply text-[16px] leading-relaxed text-ink/70; }
+  .accent { @apply not-italic text-accent; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-[14px] font-semibold transition duration-300 min-h-[48px]; }
+  .btn-dark { @apply btn bg-accent text-base hover:bg-ink; }
+  .btn-light { @apply btn border border-ink/25 text-ink hover:border-ink hover:bg-ink hover:text-base; }
+  .pill { @apply rounded-full border border-ink/10 bg-ink/[.06] backdrop-blur-xl; }
+  .field { @apply w-full rounded-2xl border border-ink/15 bg-base/60 px-4 py-3.5 text-[15px] text-ink outline-none transition placeholder:text-ink/40 focus:border-rose focus:ring-2 focus:ring-accent/30; }
   .section { @apply relative px-4 py-24 sm:px-8 md:py-32; }
 }
 

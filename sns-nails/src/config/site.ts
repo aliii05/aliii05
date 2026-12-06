@@ -97,14 +97,27 @@ export const reviews = [
   { name: 'Neha', text: 'Absolutely love my nail extensions! The shape and finish are perfect, and the attention to detail was amazing.' },
 ]
 
-// Genuine salon photographs (originals, unaltered). Optional `clip` = AI camera-move of that
-// exact photo (OpenArt, trimmed to frames verified against the original); always labelled on-site. Add more files to /public/gallery and list them here.
+// Genuine salon photographs (originals, unaltered). Hero and gallery use different photos so nothing repeats.
+export const heroPhotos = [
+  { src: '/gallery/hero-1.webp', alt: 'Long coffin nails with nude base, black French tips and hand-painted white flowers' },
+  { src: '/gallery/hero-2.webp', alt: 'Short dusty-pink square nails with hand-painted white script initials' },
+]
 export const gallery = [
-  { src: '/gallery/nail-1.webp', alt: 'Long coffin nails with nude base, black French tips and hand-painted white flowers with rhinestones', tall: true, clip: '/media/nail-1-clip.mp4' },
-  { src: '/gallery/nail-2.webp', alt: 'Short dusty-pink square nails with hand-painted white script initials', tall: true, clip: '/media/nail-2-clip.mp4' },
+  { src: '/gallery/g1.webp', alt: 'Short square white French tips with hand-painted pink and red hearts' },
+  { src: '/gallery/g2.webp', alt: 'Almond nails with a classic white French tip' },
+  { src: '/gallery/g3.webp', alt: 'Almond Christmas set: red glitter French, candy-cane stripes and reindeer accents' },
+  { src: '/gallery/g4.webp', alt: 'Almond white French tips outlined in silver glitter' },
 ]
 
-// AI-generated ambience videos (OpenArt, approved). These are product renders, not client work.
-// Set `desktop` to '' to fall back to the coded hero with floating SVG bottles.
-export const heroVideo = { desktop: '/media/hero-bottles.mp4', mobile: '/media/hero-bottles-sm.mp4', poster: '/media/hero-bottles.webp' }
-export const bandVideo = { desktop: '/media/band.mp4', mobile: '/media/band-sm.mp4', poster: '/media/band.webp' }
+// Short statements shown large under the hero.
+export const statements = ['Beautiful nails', 'Personalised care', 'Every detail', 'Kalkallo']
+
+// FAQ — facts only (from the details above). Edit freely.
+export const faqs = [
+  { q: 'How do I book?', a: 'Send an appointment request from this site. It opens a pre-filled text to the salon, and your time is confirmed by text or call.' },
+  { q: 'Can I see live availability?', a: 'Not online. Pick a preferred time within opening hours and the salon will confirm or suggest the closest time.' },
+  { q: 'Are the prices final?', a: 'Prices are in AUD and subject to confirmation at your appointment, depending on length and design.' },
+  { q: 'Do you take evening appointments?', a: 'Yes, Monday to Thursday until 8:30 pm. Terms and conditions apply to appointments after 7 pm.' },
+  { q: 'Where are you?', a: '30 Stilt St, Kalkallo VIC 3064. Tap Get Directions below for a map.' },
+]
+
