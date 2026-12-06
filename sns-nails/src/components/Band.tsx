@@ -11,8 +11,8 @@ export default function Band() {
       <div className="absolute inset-0 bg-gradient-to-r from-ivory/90 via-ivory/40 to-transparent" />
       <div className="relative mx-auto flex h-full max-w-7xl flex-col justify-center px-4 sm:px-8" data-reveal>
         <p className="eyebrow">The SNS standard</p>
-        <h2 className="h-display mt-4 max-w-md text-[clamp(2.6rem,6vw,5rem)]">Every detail, <span className="font-script text-rose">considered.</span></h2>
-        <p className="mt-5 max-w-sm text-espresso/75">Patient prep, precise shaping and a flawless, glossy finish, every appointment.</p>
+        <h2 className="t-h2 mt-4 max-w-md">Every detail, <span className="accent">considered.</span></h2>
+        <p className="t-lede mt-5 max-w-sm">Patient prep, precise shaping and a flawless, glossy finish, every appointment.</p>
       </div>
     </section>
   )

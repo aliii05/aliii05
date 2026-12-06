@@ -10,14 +10,14 @@ export default function Contact() {
       <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-2">
         <div data-reveal>
           <p className="eyebrow">Visit the studio</p>
-          <h2 className="h-display mt-4 text-[clamp(2.6rem,6vw,4.6rem)]">Find us in <span className="font-script text-rose">Kalkallo</span></h2>
-          <address className="mt-6 not-italic text-lg leading-relaxed">{a.street}<br />{a.suburb} {a.state} {a.postcode}</address>
+          <h2 className="t-h2 mt-4">Find us in <span className="accent">Kalkallo</span></h2>
+          <address className="t-lede mt-6 not-italic">{a.street}<br />{a.suburb} {a.state} {a.postcode}</address>
           <div className="mt-8 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
             <a className="btn-dark col-span-2" href={mapsDirections} target="_blank" rel="noopener">Get Directions</a>
             <a className="btn-light" href={`tel:${business.phone}`}>Call</a>
             <a className="btn-light" href={`sms:${business.phone}`}>Text</a>
           </div>
-          <table className="mt-10 w-full max-w-sm text-[15px]">
+          <table className="mt-10 w-full max-w-sm text-base">
             <caption className="eyebrow mb-3 text-left">Opening hours</caption>
             <tbody>
               {order.map((d) => (

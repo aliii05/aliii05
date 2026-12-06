@@ -16,6 +16,12 @@ body { @apply bg-ivory text-espresso font-sans antialiased; font-weight: 300; }
 @layer components {
   .eyebrow { @apply font-sans text-[11px] uppercase tracking-[.32em] text-rose; }
   .h-display { @apply font-serif font-normal leading-[.95] tracking-[-.01em]; }
+  /* One type scale used everywhere */
+  .t-h1 { @apply h-display text-[clamp(3.2rem,9vw,7.4rem)]; }
+  .t-h2 { @apply h-display text-[clamp(2.6rem,6vw,4.6rem)]; }
+  .t-h3 { @apply h-display text-4xl sm:text-5xl; }
+  .t-lede { @apply text-[17px] leading-relaxed text-espresso/75; }
+  .accent { @apply font-script font-normal not-italic text-rose text-[1.08em] leading-[.8]; }
   .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-[13px] uppercase tracking-[.18em] transition duration-500 min-h-[48px]; }
   .btn-dark { @apply btn bg-espresso text-ivory hover:bg-rose; }
   .btn-light { @apply btn border border-espresso/25 text-espresso hover:border-espresso hover:bg-espresso hover:text-ivory; }

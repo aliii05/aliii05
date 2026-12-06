@@ -22,9 +22,9 @@ export default function Gallery() {
         <header className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end" data-reveal>
           <div>
             <p className="eyebrow">The gallery</p>
-            <h2 className="h-display mt-4 text-[clamp(2.6rem,6vw,4.8rem)]">Real nails, <span className="font-script text-rose">real clients</span></h2>
+            <h2 className="t-h2 mt-4">Real nails, <span className="accent">real clients</span></h2>
           </div>
-          <p className="max-w-sm text-espresso/70">Genuine designs created in our Kalkallo studio.</p>
+          <p className="t-lede max-w-sm">Genuine designs created in our Kalkallo studio.</p>
         </header>
 
         <div className={`mt-14 columns-2 gap-3 sm:gap-5 ${gallery.length > 2 ? 'lg:columns-3' : 'mx-auto max-w-4xl'}`}>

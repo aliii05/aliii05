@@ -40,8 +40,8 @@ export default function Booking({ sel, setSel }: Props) {
       <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-[.8fr_1.2fr]">
         <div data-reveal>
           <p className="eyebrow">Appointments</p>
-          <h2 className="h-display mt-4 text-[clamp(2.6rem,6vw,4.6rem)]">Request your <span className="font-script text-rose">moment</span></h2>
-          <p className="mt-6 text-espresso/70">Choose your services and a preferred time. Sending opens your SMS app with a ready-to-send message to the salon.</p>
+          <h2 className="t-h2 mt-4">Request your <span className="accent">moment</span></h2>
+          <p className="t-lede mt-6">Choose your services and a preferred time. Sending opens your SMS app with a ready-to-send message to the salon.</p>
           <div className="mt-8 rounded-3xl border border-blush/50 bg-blush/10 p-5 text-[14px] leading-relaxed">
             <strong className="font-medium">Please note:</strong> this is an appointment <em>request</em>. We don't show live availability. Your time is only booked once the salon confirms by text or call.
           </div>

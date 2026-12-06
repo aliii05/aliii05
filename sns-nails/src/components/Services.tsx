@@ -15,8 +15,8 @@ export default function Services({ sel, setSel }: Props) {
       <div className="mx-auto max-w-5xl">
         <header className="text-center" data-reveal>
           <p className="eyebrow">The menu</p>
-          <h2 className="h-display mt-4 text-[clamp(2.6rem,6vw,4.8rem)]">Services <span className="font-script text-rose">&</span> pricing</h2>
-          <p className="mx-auto mt-5 max-w-lg text-espresso/70">Tap any service to add it to your appointment request, then continue to booking.</p>
+          <h2 className="t-h2 mt-4">Services <span className="accent">&</span> pricing</h2>
+          <p className="t-lede mx-auto mt-5 max-w-lg">Tap any service to add it to your appointment request, then continue to booking.</p>
         </header>
 
         <div className="mt-14 space-y-4">
@@ -28,7 +28,7 @@ export default function Services({ sel, setSel }: Props) {
                   <button className="flex w-full items-center justify-between gap-4 px-6 py-7 text-left sm:px-10" aria-expanded={isOpen} aria-controls={`cat-${c.id}`} onClick={() => setOpen(isOpen ? '' : c.id)}>
                     <span>
                       <span className="block font-script text-2xl text-rose">{c.script}</span>
-                      <span className="h-display block text-4xl sm:text-5xl">{c.title}</span>
+                      <span className="t-h3 block">{c.title}</span>
                     </span>
                     <span aria-hidden className={`grid h-12 w-12 shrink-0 place-items-center rounded-full border border-espresso/20 text-2xl transition duration-500 ${isOpen ? 'rotate-45 bg-espresso text-ivory' : ''}`}>+</span>
                   </button>
