@@ -62,14 +62,23 @@ export default function Shades({ ready }: { ready: boolean }) {
     const drop = Math.max(0, H * 0.78 - (vA + vB) / 2) // dip towards the bottom of the screen on the way
     const D = 1500, t0 = performance.now()
     const io = (u: number) => (u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2)
+    // Drive the scroll ourselves. Plain scrollTo(x, y) works in every browser (older iPhone Safari rejects
+    // behavior: 'instant'); the page's CSS smooth scrolling is switched off while we do it.
+    const root = document.documentElement, prevBehavior = root.style.scrollBehavior
+    root.style.scrollBehavior = 'auto'
+    const finish = () => { flying.current = 0; root.style.scrollBehavior = prevBehavior; setFly(null) }
     const step = (now: number) => {
-      const u = Math.min(1, (now - t0) / D), e = io(u)
-      const sc = s0 + (s1 - s0) * io(clamp((u - 0.22) / 0.78))
-      scrollTo({ top: sc, behavior: 'instant' as ScrollBehavior })
-      const vy = lerp(vA, vB, e) + drop * Math.sin(Math.PI * u)
-      setFly({ i, x: lerp(from.x, 0, e), y: vy + sc - top, r: lerp(from.r, 0, e) + 10 * Math.sin(Math.PI * u), s: lerp(from.s, showS, e) })
-      if (u < 1) flying.current = requestAnimationFrame(step)
-      else { flying.current = 0; setFly(null) }
+      try {
+        const u = Math.min(1, (now - t0) / D), e = io(u)
+        const sc = s0 + (s1 - s0) * io(clamp((u - 0.22) / 0.78))
+        window.scrollTo(0, sc)
+        const vy = lerp(vA, vB, e) + drop * Math.sin(Math.PI * u)
+        setFly({ i, x: lerp(from.x, 0, e), y: vy + sc - top, r: lerp(from.r, 0, e) + 10 * Math.sin(Math.PI * u), s: lerp(from.s, showS, e) })
+        if (u < 1) flying.current = requestAnimationFrame(step)
+        else finish()
+      } catch {
+        finish(); window.scrollTo(0, s1)
+      }
     }
     flying.current = requestAnimationFrame(step)
   }
