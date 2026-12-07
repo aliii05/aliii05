@@ -82,3 +82,11 @@ body { @apply bg-base text-ink font-sans antialiased; font-weight: 400; overflow
 .swirl-r { animation: swirl 32s linear infinite reverse; }
 @keyframes swirl { from { transform: rotate(0deg) translate3d(6%,0,0) scale(1); } 50% { transform: rotate(180deg) translate3d(6%,0,0) scale(1.15); } to { transform: rotate(360deg) translate3d(6%,0,0) scale(1); } }
 @media (prefers-reduced-motion: reduce) { .bob, .swirl, .swirl-r { animation: none !important; } }
+
+/* window-light shadow drifting across the hero */
+.sun { animation: sun 22s ease-in-out infinite alternate; }
+@keyframes sun { from { transform: translate3d(-4%,0,0) skewX(-4deg); } to { transform: translate3d(4%,0,0) skewX(4deg); } }
+/* stickers: pop in, then bob */
+.pop { animation: pop .7s cubic-bezier(.3,1.6,.5,1) both, bob 4s ease-in-out infinite; animation-delay: var(--d, 0ms), calc(var(--d, 0ms) + .7s); }
+@keyframes pop { 0% { opacity: 0; transform: scale(0) rotate(-25deg); } 100% { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .sun { animation: none !important; } .pop { animation: fadeOnly .4s both !important; } }

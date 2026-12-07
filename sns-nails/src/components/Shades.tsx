@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
-import { gallery, shades } from '../config/site'
+import { business, gallery, shades } from '../config/site'
+import { stickers } from './Stickers'
 import { useReducedMotion } from '../lib'
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v))
@@ -20,6 +21,15 @@ export default function Shades({ ready }: { ready: boolean }) {
   const [vp, setVp] = useState({ w: 390, h: 844 })
   const [long, setLong] = useState(false) // long transition while switching shade
   const touch = useRef<[number, number] | null>(null)
+  const [intro, setIntro] = useState(0) // 0 = bottles waiting off-screen, 1 = flying in, 2 = settled
+
+  useEffect(() => {
+    if (!ready) return
+    if (reduced) { setIntro(2); return }
+    const r = requestAnimationFrame(() => requestAnimationFrame(() => setIntro(1)))
+    const t = setTimeout(() => setIntro(2), 1600)
+    return () => { cancelAnimationFrame(r); clearTimeout(t) }
+  }, [ready, reduced])
 
   useEffect(() => {
     let raf = 0
@@ -61,12 +71,22 @@ export default function Shades({ ready }: { ready: boolean }) {
     const a = slot(i)
     let b = { x: 0, y: showY, r: 0, s: showS }, o = 1
     if (i !== cur) { const side = i < cur ? -1 : 1; b = { x: side * vp.w * 0.8, y: showY, r: side * 12, s: showS * 0.85 }; o = 1 - k }
+    const off = intro === 0 ? vp.w * 0.75 + (n - i) * 60 : 0 // intro: start off-screen right
     return {
-      transform: `translate(calc(-50% + ${lerp(a.x, b.x, k)}px), calc(-50% + ${lerp(a.y, b.y, k)}px)) rotate(${lerp(a.r, b.r, k)}deg) scale(${lerp(a.s, b.s, k)})`,
-      opacity: o, zIndex: i === cur && k > 0.02 ? 9 : 2 + i,
-      transition: reduced ? 'none' : long ? 'transform .85s cubic-bezier(.7,0,.2,1), opacity .6s' : 'transform .12s linear, opacity .12s linear',
+      transform: `translate(calc(-50% + ${lerp(a.x, b.x, k) + off}px), calc(-50% + ${lerp(a.y, b.y, k) - off * 0.15}px)) rotate(${lerp(a.r, b.r, k) + (intro === 0 ? 28 : 0)}deg) scale(${lerp(a.s, b.s, k)})`,
+      opacity: intro === 0 ? 0 : o, zIndex: i === cur && k > 0.02 ? 9 : 2 + i,
+      transition: reduced ? 'none' : intro === 1 ? `transform 1.1s cubic-bezier(.2,1.25,.35,1) ${i * 120}ms, opacity .35s ${i * 120}ms`
+        : long ? 'transform .85s cubic-bezier(.7,0,.2,1), opacity .6s' : 'transform .12s linear, opacity .12s linear',
     }
   }
+  // stickers sit around the cascade (offsets in hero-bottle widths from a bottle slot)
+  // [x, y] in hero-bottle widths from the cascade centre; order: sparkle, heart, gem, brush, file
+  const stick = wide
+    ? [[-2.57, -1.25], [-0.57, -1.6], [0.59, -1.2], [2.43, -0.85], [-2.6, -0.11]]
+    : [[-1.37, -2.35], [1.37, -2.07], [0.78, -1.43], [-0.37, -2.07], [-1.28, 1.2]]
+  const cy = H * (wide ? 0.74 : 0.66)
+  const edge = vp.w / 2 - Math.max(46, Wh * (wide ? 0.36 : 0.42)) / 2 - 6
+  const sz = Math.max(46, Wh * (wide ? 0.36 : 0.42))
   const s = shades[cur]
   const pill = (src: string, alt: string) => (
     <img src={src} alt={alt} className="mx-[.12em] inline-block h-[.8em] w-[1.6em] rounded-full object-cover align-[-.08em] ring-2 ring-ink/20" />
@@ -77,10 +97,24 @@ export default function Shades({ ready }: { ready: boolean }) {
     <div ref={wrap} className="relative" style={{ overflowX: 'clip', ['--h' as string]: `${H}px`, ['--w' as string]: `${W}px` }}>
       {/* HERO */}
       <section id="top" className="relative h-[var(--h)] bg-base">
+        <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+          <div className="sun absolute inset-[-10%] blur-[22px]" style={{ background: 'repeating-linear-gradient(118deg, transparent 0 9%, rgba(73,51,44,.055) 9% 17%, transparent 17% 19%, rgba(73,51,44,.055) 19% 27%, transparent 27% 46%)' }} />
+        </div>
         {ready && (
           <div className="absolute inset-x-0 top-[128px] px-4 text-center md:top-[110px]">
             <h1 className="t-h1 rise mx-auto max-w-[12ch] md:max-w-none" style={{ ['--d' as string]: '120ms' }}>Beauty at your <span className="accent">fingertips.</span></h1>
           </div>
+        )}
+        {intro === 2 && (
+          <dl className="absolute inset-x-0 bottom-5 flex justify-center gap-7 px-4 md:bottom-8 md:left-10 md:justify-start md:gap-10" style={{ opacity: 1 - k * 3 }}>
+            {[[business.rating.toFixed(1), 'Google rating'], [business.reviewsLabel, 'Reviews'], ['7', 'Days a week']].map(([v, l], i) => (
+              <div key={l} className="rise text-center md:text-left" style={{ ['--d' as string]: `${i * 90}ms` }}>
+                <dt className="sr-only">{l}</dt>
+                <dd className="num text-[26px] md:text-[34px]">{v}</dd>
+                <dd aria-hidden className="mt-1 text-[11px] font-semibold uppercase tracking-[.18em] text-ink/60">{l}</dd>
+              </div>
+            ))}
+          </dl>
         )}
       </section>
 
@@ -124,9 +158,19 @@ export default function Shades({ ready }: { ready: boolean }) {
         {shades.map((b, i) => (
           <button key={b.id} onClick={() => (p < 0.5 ? open(i) : select(i))} aria-label={`See ${b.name}`}
             className="pointer-events-auto absolute left-0 top-0" style={{ width: Wh, ...bottleStyle(i) }} tabIndex={p < 0.5 || i === cur ? 0 : -1}>
+            <span aria-hidden className="absolute bottom-[-2%] left-[18%] h-[5%] w-[64%] rounded-[50%] bg-ink/30 blur-[10px]" style={{ opacity: 1 - k }} />
             <img src={b.bottle} alt="" width={375} height={900} className={`w-full ${p < 0.05 ? 'bob' : ''} transition-transform duration-300 hover:-translate-y-1`} style={{ animationDelay: `${-i * 0.9}s` }} />
           </button>
         ))}
+        {intro === 2 && k < 0.45 && stick.map(([fx, fy], j) => {
+          const x = Math.max(-edge, Math.min(edge, fx * Wh)), y = cy + fy * Wh
+          return (
+            <div key={j} aria-hidden className="pointer-events-none absolute left-0 top-0 z-20"
+              style={{ width: sz, height: sz, opacity: 1 - k * 2.4, transform: `translate(calc(-50% + ${x}px), calc(-50% + ${y - k * 160}px))` }}>
+              <div className="pop h-full w-full" style={{ ['--d' as string]: `${200 + j * 110}ms` }}>{stickers[j]}</div>
+            </div>
+          )
+        })}
       </div>
     </div>
   )
