@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { business, gallery, shades } from '../config/site'
 import { useReducedMotion } from '../lib'
+import Lightbox from './Lightbox'
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v))
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
@@ -20,6 +21,7 @@ export default function Shades({ ready }: { ready: boolean }) {
   const [vp, setVp] = useState({ w: 390, h: 844 })
   const [long, setLong] = useState(false) // long transition while switching shade
   const touch = useRef<[number, number] | null>(null)
+  const [zoom, setZoom] = useState<number | null>(null) // client photo opened full screen
   const [intro, setIntro] = useState(0) // 0 = bottles waiting off-screen, 1 = flying in, 2 = settled
 
   useEffect(() => {
@@ -105,8 +107,11 @@ export default function Shades({ ready }: { ready: boolean }) {
     }
   }
   const s = shades[cur]
-  const pill = (src: string, alt: string) => (
-    <img src={src} alt={alt} className="mx-[.12em] inline-block h-[.8em] w-[1.6em] rounded-full object-cover align-[-.08em] ring-2 ring-ink/20" />
+  const pill = (idx: number, alt: string) => (
+    <button type="button" onClick={() => setZoom(idx)} aria-label={`Enlarge photo: ${gallery[idx].alt}`}
+      className={`group mx-[.12em] inline-block ${textOn ? 'pointer-events-auto' : ''} h-[.8em] w-[1.6em] cursor-zoom-in overflow-hidden rounded-full align-[-.08em] ring-2 ring-ink/20 transition hover:ring-accent focus-visible:ring-accent`}>
+      <img src={gallery[idx].src} alt={alt} className="h-full w-full object-cover transition duration-500 group-hover:scale-110" />
+    </button>
   )
   const textOn = p > 0.55
 
@@ -143,12 +148,12 @@ export default function Shades({ ready }: { ready: boolean }) {
           const dx = e.changedTouches[0].clientX - t0[0], dy = e.changedTouches[0].clientY - t0[1]
           if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) go(dx < 0 ? 1 : -1)
         }}>
-        <h2 key={s.id} className={`absolute inset-x-0 top-1/2 -translate-y-1/2 px-3 text-center font-flourish text-[16vw] font-normal leading-[1.02] transition-opacity duration-500 md:text-[min(8vw,7.6rem)] ${textOn ? 'opacity-100' : 'opacity-0'}`}
+        <h2 key={s.id} className={`absolute inset-x-0 top-1/2 -translate-y-1/2 px-3 text-center font-flourish text-[16vw] font-normal leading-[1.02] transition-opacity duration-500 md:text-[min(8vw,7.6rem)] pointer-events-none ${textOn ? 'z-[6] opacity-100' : 'opacity-0'}`}
           style={{ paddingTop: wide ? 0 : 'calc(var(--h) * 0.3)' }}>
           {[
-            [s.words[0], pill(gallery[s.photo].src, gallery[s.photo].alt)],
+            [s.words[0], pill(s.photo, gallery[s.photo].alt)],
             [s.words[1], <span style={{ color: s.glow }}>{s.words[2]}</span>],
-            [pill(gallery[s.photo].src, ''), s.words[3]],
+            [pill(s.photo, ''), s.words[3]],
           ].map(([l, r], i) => (
             <span key={i} className={`block md:grid md:grid-cols-[1fr_calc(var(--w)*1.8)_1fr] ${textOn ? 'rise' : ''}`} style={{ ['--d' as string]: `${150 + i * 90}ms` }}>
               <span className="md:text-right">{l}</span>{' '}<span className="hidden md:block" /><span className="md:text-left">{r}</span>
@@ -169,6 +174,7 @@ export default function Shades({ ready }: { ready: boolean }) {
           <a href="#book" className="btn-dark">Book this look <span aria-hidden>→</span></a>
         </div>
       </section>
+      <Lightbox idx={zoom} setIdx={setZoom} />
 
       {/* bottles: one layer across both sections so the chosen bottle can travel between them */}
       <div className="pointer-events-none absolute left-1/2 top-0 z-[5] h-0 w-0">
