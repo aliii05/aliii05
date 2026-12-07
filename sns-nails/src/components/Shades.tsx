@@ -35,11 +35,17 @@ export default function Shades({ ready }: { ready: boolean }) {
 
   // geometry in px, relative to the top-centre of the hero
   const wide = vp.w >= 768
-  const H = wide ? Math.max(vp.h, 780) : Math.max(vp.h, 600) // hero height = the visible screen on phones
-  const Wh = wide ? Math.min(vp.w * 0.16, 230) : Math.min(vp.w * 0.28, 170, (H - 345) / 3.9) // bottle width
+  // The hero is exactly the visible screen. The bottle cascade is sized to fit between the bottom of the
+  // title and the top of the ratings, so nothing ever overlaps, on phones or laptops.
+  const H = Math.max(vp.h, 600)
+  const titleBottom = wide ? 118 + Math.min(120, vp.w * 0.1) * 1.25 : 250
+  const statsTop = H - (wide ? 108 : 95)
+  const span = wide ? 3.6 : 3.9 // cascade height in bottle widths (bottle 2.4 + diagonal drop)
+  const Wh = Math.min(wide ? Math.min(vp.w * 0.16, 230) : Math.min(vp.w * 0.28, 170), (statsTop - titleBottom - 16) / span)
+  const cy = (titleBottom + statsTop) / 2
   const slot = (i: number) => {
     const c = i - (n - 1) / 2
-    return { x: c * (wide ? 1.15 : 0.8) * Wh, y: (wide ? H * 0.74 : (H + 150) / 2) + c * (wide ? 0.4 : 0.5) * Wh, r: c * 5 }
+    return { x: c * (wide ? 1.3 : 0.8) * Wh, y: cy + c * (wide ? 0.4 : 0.5) * Wh, r: c * 5 }
   }
 
   const originOf = (i: number): Origin | null => {
