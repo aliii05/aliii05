@@ -15,7 +15,7 @@ export default {
         espresso: '#49332C',
       },
       fontFamily: {
-        sans: ['"Times New Roman"', 'Tinos', 'Times', 'serif'], // Tinos = free Times New Roman match for Android,
+        sans: ['"Playfair Display"', 'Georgia', 'serif'],
         serif: ['"Cormorant Garamond"', 'Georgia', 'serif'], // logo "SNS" only
         flourish: ['"Great Vibes"', 'cursive'],              // accent words (free, commercial-use)
       },

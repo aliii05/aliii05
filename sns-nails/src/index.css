@@ -6,7 +6,7 @@
 html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; color-scheme: light; }
 section[id] { scroll-margin-top: 128px; }
 @media (min-width: 768px) { section[id] { scroll-margin-top: 88px; } }
-body { @apply bg-base text-ink font-sans antialiased; font-weight: 400; overflow-x: hidden; }
+body { @apply bg-base text-ink font-sans antialiased; font-weight: 400; font-variant-numeric: lining-nums; overflow-x: hidden; }
 ::selection { background: #D9A9B4; color: #2B1D19; }
 
 /* Subtle paper grain — a tiny inline SVG, no image request */
