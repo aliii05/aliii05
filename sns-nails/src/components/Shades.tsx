@@ -1,29 +1,21 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
-import { business, gallery, shades } from '../config/site'
+import { business, shades } from '../config/site'
 import { useReducedMotion } from '../lib'
-import Lightbox from './Lightbox'
 import ShadePage, { type Origin } from './ShadePage'
 
-const clamp = (v: number) => Math.min(1, Math.max(0, v))
-const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
-const lerp = (a: number, b: number, k: number) => a + (b - a) * k
-
 /**
- * Hero with a diagonal cascade of SNS bottles. Tapping one (or simply scrolling) carries that bottle
- * down out of the hero into the shade section below, where it lands inside a big statement built
- * around its matching real client photo. Swipe / arrows switch shade there.
+ * Hero: a diagonal cascade of SNS bottles that fly in on load, the title and the ratings.
+ * The bottles stay put while the page scrolls. Tapping one opens its own full-screen shade page
+ * (ShadePage) with a fly-in animation.
  */
 export default function Shades({ ready }: { ready: boolean }) {
   const n = shades.length
-  const wrap = useRef<HTMLDivElement>(null)
   const reduced = useReducedMotion()
-  const [cur, setCur] = useState(0)
-  const [p, setP] = useState(0) // 0 = hero in view, 1 = shade section in view
   const [vp, setVp] = useState({ w: 390, h: 844 })
-  const [long, setLong] = useState(false) // long transition while switching shade
-  const touch = useRef<[number, number] | null>(null)
-  const [zoom, setZoom] = useState<number | null>(null) // client photo opened full screen
   const [intro, setIntro] = useState(0) // 0 = bottles waiting off-screen, 1 = flying in, 2 = settled
+  const [page, setPage] = useState<Origin | null>(null)
+  const btns = useRef<(HTMLButtonElement | null)[]>([])
+  const touch = useRef<{ x: number; y: number; t: number } | null>(null)
 
   useEffect(() => {
     if (!ready) return
@@ -33,146 +25,88 @@ export default function Shades({ ready }: { ready: boolean }) {
     return () => { cancelAnimationFrame(r); clearTimeout(t) }
   }, [ready, reduced])
 
+  // Only re-measure when the width changes (or the height a lot), so the iPhone toolbar
+  // showing/hiding while scrolling doesn't resize anything.
   useEffect(() => {
-    let raf = 0
-    const run = () => {
-      raf = 0
-      const r = wrap.current?.getBoundingClientRect(); if (!r) return
-      setP(clamp(-r.top / (r.height / 2)))
-      setVp({ w: innerWidth, h: innerHeight })
-    }
-    const on = () => { if (!raf) raf = requestAnimationFrame(run) }
-    run(); addEventListener('scroll', on, { passive: true }); addEventListener('resize', on)
-    return () => { removeEventListener('scroll', on); removeEventListener('resize', on); cancelAnimationFrame(raf) }
+    const m = () => setVp((v) => (v.w !== innerWidth || Math.abs(v.h - innerHeight) > 160 ? { w: innerWidth, h: innerHeight } : v))
+    setVp({ w: innerWidth, h: innerHeight })
+    addEventListener('resize', m); return () => removeEventListener('resize', m)
   }, [])
 
-  const select = (i: number) => { setLong(true); setCur(i); setTimeout(() => setLong(false), 900) }
-  const go = (d: number) => select((cur + d + n) % n)
-  // Tap a bottle in the hero: it opens its own full-screen page (ShadePage) with a fly-in animation.
-  const [page, setPage] = useState<Origin | null>(null)
-  const btns = useRef<(HTMLButtonElement | null)[]>([])
+  // geometry in px, relative to the top-centre of the hero
+  const wide = vp.w >= 768
+  const H = wide ? Math.max(vp.h, 780) : Math.max(vp.h, 600) // hero height = the visible screen on phones
+  const Wh = wide ? Math.min(vp.w * 0.16, 230) : Math.min(vp.w * 0.28, 170, (H - 345) / 3.9) // bottle width
+  const slot = (i: number) => {
+    const c = i - (n - 1) / 2
+    return { x: c * (wide ? 1.15 : 0.8) * Wh, y: (wide ? H * 0.74 : (H + 150) / 2) + c * (wide ? 0.4 : 0.5) * Wh, r: c * 5 }
+  }
+
   const originOf = (i: number): Origin | null => {
     const b = btns.current[i]; if (!b) return null
     const r = b.getBoundingClientRect()
     if (r.bottom < 0 || r.top > innerHeight) return null
     return { i, cx: r.left + r.width / 2, cy: r.top + r.height / 2, w: Wh, r: slot(i).r }
   }
-  const open = (i: number) => { if (page) return; const o = originOf(i); if (o) { setCur(i); setPage(o) } }
-  useEffect(() => {
-    const k = (e: KeyboardEvent) => { if (p < 0.6) return; if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1) }
-    addEventListener('keydown', k); return () => removeEventListener('keydown', k)
-  })
+  const open = (i: number) => { if (page) return; const o = originOf(i); if (o) setPage(o) }
 
-  // geometry in px, relative to the top-centre of the wrapper (hero + shade section)
-  const wide = vp.w >= 768
-  const H = Math.max(vp.h, 780)
-  const Hv = wide ? H : Math.min(H, vp.h) // visible hero height: title, bottles and ratings all fit on screen
-  const Wh = wide ? Math.min(vp.w * 0.16, 230) : Math.min(vp.w * 0.28, 170, (Hv - 345) / 3.9) // hero bottle width
-  const W = wide ? Math.min(vp.w * 0.15, 240) : vp.w * 0.31 // bottle width once it lands in the shade section
-  const k = reduced ? (p > 0.5 ? 1 : 0) : ease(p)
-  const showY = H * 1.5 + H * (wide ? 0 : -0.17)
-  const showS = W / Wh
-  const slot = (i: number) => {
-    const c = i - (n - 1) / 2
-    return { x: c * (wide ? 1.15 : 0.8) * Wh, y: (wide ? H * 0.74 : (Hv + 150) / 2) + c * (wide ? 0.4 : 0.5) * Wh, r: c * 5, s: 1 }
-  }
   const bottleStyle = (i: number): CSSProperties => {
     const a = slot(i)
-    let b = { x: 0, y: showY, r: 0, s: showS }, o = 1
-    if (i !== cur) { const side = i < cur ? -1 : 1; b = { x: side * vp.w * 0.8, y: showY, r: side * 12, s: showS * 0.85 }; o = 1 - k }
     const off = intro === 0 ? vp.w * 0.75 + (n - i) * 60 : 0 // intro: start off-screen right
     return {
-      transform: `translate(calc(-50% + ${lerp(a.x, b.x, k) + off}px), calc(-50% + ${lerp(a.y, b.y, k) - off * 0.15}px)) rotate(${lerp(a.r, b.r, k) + (intro === 0 ? 28 : 0)}deg) scale(${lerp(a.s, b.s, k)})`,
-      opacity: intro === 0 || page?.i === i ? 0 : o, zIndex: i === cur && k > 0.02 ? 9 : 2 + i,
-      transition: reduced ? 'none' : intro === 1 ? `transform 1.1s cubic-bezier(.2,1.25,.35,1) ${i * 120}ms, opacity .35s ${i * 120}ms`
-        : long ? 'transform .85s cubic-bezier(.7,0,.2,1), opacity .6s' : 'transform .12s linear, opacity .12s linear',
+      width: Wh,
+      transform: `translate(calc(-50% + ${a.x + off}px), calc(-50% + ${a.y - off * 0.15}px)) rotate(${a.r + (intro === 0 ? 28 : 0)}deg)`,
+      opacity: intro === 0 || page?.i === i ? 0 : 1, zIndex: 2 + i,
+      transition: reduced ? 'none' : intro === 1 ? `transform 1.1s cubic-bezier(.2,1.25,.35,1) ${i * 120}ms, opacity .35s ${i * 120}ms` : 'opacity .15s',
     }
   }
-  const s = shades[cur]
-  const pill = (idx: number, alt: string) => (
-    <button type="button" onClick={() => setZoom(idx)} aria-label={`Enlarge photo: ${gallery[idx].alt}`}
-      className={`group mx-[.12em] inline-block aspect-[3/4] h-[.98em] cursor-zoom-in overflow-hidden rounded-[.2em] align-[-.18em] ring-2 ring-ink/20 transition hover:ring-accent focus-visible:ring-accent active:scale-95 ${textOn ? 'pointer-events-auto' : ''}`}>
-      <img src={gallery[idx].src} alt={alt} className="h-full w-full object-cover" />
-    </button>
-  )
-  const textOn = p > 0.55
 
   return (
-    <div ref={wrap} className="relative" style={{ overflowX: 'clip', ['--h' as string]: `${H}px`, ['--w' as string]: `${W}px` }}>
-      {/* HERO */}
-      <section id="top" className="relative h-[var(--h)] bg-base">
-        <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-          <div className="absolute inset-0" style={{ background: 'linear-gradient(118deg, transparent 6%, rgba(73,51,44,.05) 14%, rgba(73,51,44,.05) 24%, transparent 32%, transparent 36%, rgba(73,51,44,.045) 44%, rgba(73,51,44,.045) 54%, transparent 62%)' }} />
+    <section id="top" className="relative bg-base" style={{ height: H, overflowX: 'clip' }}>
+      <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="absolute inset-0" style={{ background: 'linear-gradient(118deg, transparent 6%, rgba(73,51,44,.05) 14%, rgba(73,51,44,.05) 24%, transparent 32%, transparent 36%, rgba(73,51,44,.045) 44%, rgba(73,51,44,.045) 54%, transparent 62%)' }} />
+      </div>
+      {ready && (
+        <div className="absolute inset-x-0 top-[128px] px-4 text-center md:top-[110px]">
+          <h1 className="t-h1 mx-auto max-w-[12ch] md:max-w-none">
+            <span className="rise inline-block" style={{ ['--d' as string]: '100ms' }}>Beauty at your</span>{' '}
+            <span className="accent rise inline-block" style={{ ['--d' as string]: '450ms' }}>fingertips.</span>
+          </h1>
         </div>
-        {ready && (
-          <div className="absolute inset-x-0 top-[128px] px-4 text-center md:top-[110px]">
-            <h1 className="t-h1 mx-auto max-w-[12ch] md:max-w-none">
-              <span className="rise inline-block" style={{ ['--d' as string]: '100ms' }}>Beauty at your</span>{' '}
-              <span className="accent rise inline-block" style={{ ['--d' as string]: '450ms' }}>fingertips.</span>
-            </h1>
-          </div>
-        )}
-        {intro === 2 && (
-          <dl className="absolute inset-x-0 flex justify-center gap-7 px-4 md:left-10 md:justify-start md:gap-10" style={{ opacity: 1 - k * 3, top: Hv - (wide ? 100 : 78) }}>
-            {[[business.rating.toFixed(1), 'Google rating'], [business.reviewsLabel, 'Reviews'], ['7', 'Days a week']].map(([v, l], i) => (
-              <div key={l} className="rise text-center md:text-left" style={{ ['--d' as string]: `${i * 90}ms` }}>
-                <dt className="sr-only">{l}</dt>
-                <dd className="num text-[26px] md:text-[34px]">{v}</dd>
-                <dd aria-hidden className="mt-1 whitespace-nowrap text-[11px] font-bold uppercase tracking-[.12em] text-ink/65">{l}</dd>
-              </div>
-            ))}
-          </dl>
-        )}
-      </section>
-
-      {/* SHADE SECTION: the tapped bottle lands here */}
-      <section id="shade" aria-label={`${s.name} shade`} className="relative h-[var(--h)] bg-base"
-        onTouchStart={(e) => { touch.current = [e.touches[0].clientX, e.touches[0].clientY] }}
-        onTouchEnd={(e) => {
-          const t0 = touch.current; touch.current = null; if (!t0) return
-          const dx = e.changedTouches[0].clientX - t0[0], dy = e.changedTouches[0].clientY - t0[1]
-          if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) go(dx < 0 ? 1 : -1)
-        }}>
-        <h2 key={s.id} className={`absolute inset-x-0 top-1/2 -translate-y-1/2 px-3 text-center font-flourish text-[16vw] font-normal leading-[1.02] transition-opacity duration-500 md:text-[min(8vw,7.6rem)] pointer-events-none ${textOn ? 'z-[6] opacity-100' : 'opacity-0'}`}
-          style={{ paddingTop: wide ? 0 : 'calc(var(--h) * 0.3)' }}>
-          {[
-            [s.words[0], pill(s.photo, gallery[s.photo].alt)],
-            [s.words[1], <span style={{ color: s.glow }}>{s.words[2]}</span>],
-            [pill(s.photo, ''), s.words[3]],
-          ].map(([l, r], i) => (
-            <span key={i} className={`block md:grid md:grid-cols-[1fr_calc(var(--w)*1.8)_1fr] ${textOn ? 'rise' : ''}`} style={{ ['--d' as string]: `${150 + i * 90}ms` }}>
-              <span className="md:text-right">{l}</span>{' '}<span className="hidden md:block" /><span className="md:text-left">{r}</span>
-            </span>
+      )}
+      {intro === 2 && (
+        <dl className="absolute inset-x-0 flex justify-center gap-7 px-4 md:left-10 md:justify-start md:gap-10" style={{ top: H - (wide ? 100 : 78) }}>
+          {[[business.rating.toFixed(1), 'Google rating'], [business.reviewsLabel, 'Reviews'], ['7', 'Days a week']].map(([v, l], i) => (
+            <div key={l} className="rise text-center md:text-left" style={{ ['--d' as string]: `${i * 90}ms` }}>
+              <dt className="sr-only">{l}</dt>
+              <dd className="num text-[26px] md:text-[34px]">{v}</dd>
+              <dd aria-hidden className="mt-1 whitespace-nowrap text-[11px] font-bold uppercase tracking-[.12em] text-ink/65">{l}</dd>
+            </div>
           ))}
-        </h2>
-        {(['‹', '›'] as const).map((g, i) => (
-          <button key={g} onClick={() => go(i ? 1 : -1)} aria-label={i ? 'Next shade' : 'Previous shade'}
-            className={`pill absolute z-10 grid h-12 w-12 -translate-y-1/2 place-items-center text-2xl md:h-14 md:w-14 ${i ? 'right-3 md:right-10' : 'left-3 md:left-10'}`}
-            style={{ top: `calc(50% + var(--h) * ${wide ? 0 : -0.17})` }}>{g}</button>
-        ))}
-        <div className="absolute inset-x-0 bottom-[9.4rem] z-10 flex flex-col items-center gap-2 md:bottom-28" aria-hidden>
-          <div className="flex gap-1.5">{shades.map((b, i) => <span key={b.id} className={`h-1.5 rounded-full transition-all duration-500 ${i === cur ? 'w-7 bg-ink' : 'w-1.5 bg-ink/35'}`} />)}</div>
-          <p className="text-[11px] font-semibold uppercase tracking-[.22em] text-ink/50 md:hidden">Swipe for the next shade</p>
-        </div>
-        <div className="absolute inset-x-0 bottom-24 z-10 flex justify-center gap-3 px-4 md:bottom-10">
-          <a href="#top" className="btn-light"><span aria-hidden>↑</span> All shades</a>
-          <a href="#book" className="btn-dark">Book this look <span aria-hidden>→</span></a>
-        </div>
-      </section>
-      <Lightbox idx={zoom} setIdx={setZoom} />
-      {page && <ShadePage from={page} reduced={reduced} home={originOf}
-        onClosed={(i, book) => { setPage(null); setCur(i); if (book) setTimeout(() => document.getElementById('book')?.scrollIntoView(), 60) }} />}
+        </dl>
+      )}
 
-      {/* bottles: one layer across both sections so the chosen bottle can travel between them */}
-      <div className="pointer-events-none absolute left-1/2 top-0 z-[5] h-0 w-0">
+      {/* bottles */}
+      <div className="absolute left-1/2 top-0 h-0 w-0">
         {shades.map((b, i) => (
-          <button key={b.id} ref={(el) => { btns.current[i] = el }} onClick={() => (p < 0.5 ? open(i) : select(i))} aria-label={`See ${b.name}`}
-            className="pointer-events-auto absolute left-0 top-0" style={{ width: Wh, ...bottleStyle(i) }} tabIndex={p < 0.5 || i === cur ? 0 : -1}>
-            <span aria-hidden className="absolute bottom-[-3%] left-[10%] h-[7%] w-[80%]" style={{ opacity: 1 - k, background: 'radial-gradient(closest-side, rgba(73,51,44,.32), rgba(73,51,44,0))' }} />
-            <img src={b.bottle} alt="" width={375} height={900} className={`w-full ${p < 0.05 ? 'bob' : ''} transition-transform duration-300 hover:-translate-y-1`} style={{ animationDelay: `${-i * 0.9}s` }} />
+          <button key={b.id} ref={(el) => { btns.current[i] = el }} type="button" aria-label={`Open ${b.name}`}
+            className="absolute left-0 top-0 block cursor-pointer touch-manipulation" style={bottleStyle(i)}
+            onClick={() => open(i)}
+            // iPhone: open straight from the touch (a short tap that didn't move), don't wait for a click
+            onTouchStart={(e) => { const t = e.touches[0]; touch.current = { x: t.clientX, y: t.clientY, t: Date.now() } }}
+            onTouchEnd={(e) => {
+              const s = touch.current; touch.current = null; if (!s) return
+              const t = e.changedTouches[0]
+              if (Math.hypot(t.clientX - s.x, t.clientY - s.y) < 12 && Date.now() - s.t < 600) { e.preventDefault(); open(i) }
+            }}>
+            <span aria-hidden className="pointer-events-none absolute bottom-[-3%] left-[10%] h-[7%] w-[80%]" style={{ background: 'radial-gradient(closest-side, rgba(73,51,44,.32), rgba(73,51,44,0))' }} />
+            <img src={b.bottle} alt="" width={375} height={900} draggable={false} className="pointer-events-none block w-full select-none bob" style={{ animationDelay: `${-i * 0.9}s` }} />
           </button>
         ))}
       </div>
-    </div>
+
+      {page && <ShadePage from={page} reduced={reduced} home={originOf}
+        onClosed={(_, book) => { setPage(null); if (book) setTimeout(() => document.getElementById('book')?.scrollIntoView(), 60) }} />}
+    </section>
   )
 }
