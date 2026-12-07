@@ -55,7 +55,7 @@ export default function Shades({ ready }: { ready: boolean }) {
   const showS = W / Wh
   const slot = (i: number) => {
     const c = i - (n - 1) / 2
-    return { x: c * (wide ? 1.15 : 0.92) * Wh, y: H * (wide ? 0.74 : 0.66) + c * (wide ? 0.4 : 0.5) * Wh, r: c * 5, s: 1 }
+    return { x: c * (wide ? 1.15 : 0.8) * Wh, y: H * (wide ? 0.74 : 0.66) + c * (wide ? 0.4 : 0.5) * Wh, r: c * 5, s: 1 }
   }
   const bottleStyle = (i: number): CSSProperties => {
     const a = slot(i)
@@ -132,7 +132,7 @@ export default function Shades({ ready }: { ready: boolean }) {
         {shades.map((b, i) => (
           <button key={b.id} onClick={() => (p < 0.5 ? open(i) : select(i))} aria-label={`See ${b.name}`}
             className="pointer-events-auto absolute left-0 top-0" style={{ width: Wh, ...bottleStyle(i) }} tabIndex={p < 0.5 || i === cur ? 0 : -1}>
-            <img src={b.bottle} alt="" width={389} height={838} className={`w-full ${p < 0.05 ? 'bob' : ''} transition-transform duration-300 hover:-translate-y-1`} style={{ animationDelay: `${-i * 0.9}s` }} />
+            <img src={b.bottle} alt="" width={375} height={900} className={`w-full ${p < 0.05 ? 'bob' : ''} transition-transform duration-300 hover:-translate-y-1`} style={{ animationDelay: `${-i * 0.9}s` }} />
           </button>
         ))}
       </div>
