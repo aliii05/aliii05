@@ -109,8 +109,9 @@ export default function Shades({ ready }: { ready: boolean }) {
   const s = shades[cur]
   const pill = (idx: number, alt: string) => (
     <button type="button" onClick={() => setZoom(idx)} aria-label={`Enlarge photo: ${gallery[idx].alt}`}
-      className={`group mx-[.12em] inline-block ${textOn ? 'pointer-events-auto' : ''} h-[.8em] w-[1.6em] cursor-zoom-in overflow-hidden rounded-full align-[-.08em] ring-2 ring-ink/20 transition hover:ring-accent focus-visible:ring-accent`}>
-      <img src={gallery[idx].src} alt={alt} className="h-full w-full object-cover transition duration-500 group-hover:scale-110" />
+      className={`group relative mx-[.12em] inline-block h-[1.02em] w-[1.95em] cursor-zoom-in overflow-hidden rounded-[.55em] align-[-.2em] shadow-[0_10px_24px_-10px_rgba(73,51,44,.55)] ring-2 ring-white/70 transition hover:ring-accent focus-visible:ring-accent active:scale-95 ${textOn ? 'pointer-events-auto' : ''}`}>
+      <img src={gallery[idx].src} alt={alt} className="h-full w-full object-cover object-[50%_62%] transition duration-500 group-hover:scale-110" />
+      <span aria-hidden className="absolute bottom-1 right-1 grid h-6 w-6 place-items-center rounded-full bg-white/90 font-sans text-[13px] not-italic leading-none text-ink shadow md:h-8 md:w-8 md:text-[16px]">⤢</span>
     </button>
   )
   const textOn = p > 0.55
