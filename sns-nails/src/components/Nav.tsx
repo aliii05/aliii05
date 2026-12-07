@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import Logo from './Logo'
 import { business } from '../config/site'
 
-const links = [['Services', '#services'], ['Gallery', '#gallery'], ['Reviews', '#reviews'], ['FAQ', '#faq'], ['Visit', '#visit']]
+const links = [['Services', '#services'], ['Gallery', '#gallery'], ['Reviews', '#reviews'], ['Questions', '#faq'], ['Visit', '#visit']]
 
 /** Floating pill navigation. */
 export default function Nav() {

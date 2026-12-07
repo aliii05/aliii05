@@ -26,7 +26,7 @@ export default function Reviews() {
 
         <div className="relative mt-14 min-h-[260px] sm:min-h-[220px]" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} aria-live="polite" aria-roledescription="carousel">
           {reviews.map((r, n) => (
-            <figure key={r.name} aria-hidden={n !== i} className={`absolute inset-0 transition-all duration-1000 ${n === i ? 'opacity-100 blur-0' : 'pointer-events-none translate-y-4 opacity-0 blur-sm'}`}>
+            <figure key={r.name} aria-hidden={n !== i} className={`absolute inset-0 transition-[opacity,transform,visibility] duration-1000 ${n === i ? 'visible opacity-100' : 'pointer-events-none invisible translate-y-4 opacity-0'}`}>
               <blockquote className="font-normal text-[clamp(1.25rem,2.8vw,2rem)] leading-snug">“{r.text}”</blockquote>
               <figcaption className="mt-8 text-lg font-semibold text-accent">{r.name}</figcaption>
             </figure>
@@ -34,7 +34,7 @@ export default function Reviews() {
         </div>
 
         <div className="mt-10 flex items-center justify-center gap-6">
-          <button className="h-12 w-12 rounded-full border border-ink/20 transition hover:bg-ink hover:text-base" onClick={() => go(-1)} aria-label="Previous review">‹</button>
+          <button className="h-12 w-12 shrink-0 rounded-full border border-ink/20 transition hover:bg-ink hover:text-base" onClick={() => go(-1)} aria-label="Previous review">‹</button>
           <div className="flex gap-2">
             {reviews.map((r, n) => (
               <button key={r.name} onClick={() => setI(n)} aria-label={`Review from ${r.name}`} className="grid h-6 w-6 place-items-center">
@@ -42,7 +42,7 @@ export default function Reviews() {
               </button>
             ))}
           </div>
-          <button className="h-12 w-12 rounded-full border border-ink/20 transition hover:bg-ink hover:text-base" onClick={() => go(1)} aria-label="Next review">›</button>
+          <button className="h-12 w-12 shrink-0 rounded-full border border-ink/20 transition hover:bg-ink hover:text-base" onClick={() => go(1)} aria-label="Next review">›</button>
         </div>
       </div>
     </section>
