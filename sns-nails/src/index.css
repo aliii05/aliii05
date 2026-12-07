@@ -87,3 +87,9 @@ body { @apply bg-base text-ink font-sans antialiased; font-weight: 400; overflow
 .zoom-in { animation: zoomIn .45s cubic-bezier(.2,.9,.3,1) both; }
 @keyframes zoomIn { from { opacity: 0; transform: scale(.55); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .zoom-in { animation: fadeOnly .2s both; } }
+/* shade page: next bottle slides in */
+.swap-r { animation: swapR .55s cubic-bezier(.2,.8,.2,1) both; }
+.swap-l { animation: swapL .55s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes swapR { from { opacity: 0; transform: translate3d(40%,0,0) rotate(8deg); } to { opacity: 1; transform: none; } }
+@keyframes swapL { from { opacity: 0; transform: translate3d(-40%,0,0) rotate(-8deg); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .swap-r, .swap-l { animation: fadeOnly .2s both; } }

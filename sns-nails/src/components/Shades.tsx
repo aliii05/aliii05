@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { business, gallery, shades } from '../config/site'
 import { useReducedMotion } from '../lib'
 import Lightbox from './Lightbox'
+import ShadePage, { type Origin } from './ShadePage'
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v))
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
@@ -47,42 +48,16 @@ export default function Shades({ ready }: { ready: boolean }) {
 
   const select = (i: number) => { setLong(true); setCur(i); setTimeout(() => setLong(false), 900) }
   const go = (d: number) => select((cur + d + n) % n)
-  // Tap in the hero: the bottle drops down the screen and the page follows it into the shade section.
-  const [fly, setFly] = useState<{ i: number; x: number; y: number; r: number; s: number } | null>(null)
-  const flying = useRef(0)
-  const open = (i: number) => {
-    const el = wrap.current
-    if (reduced || !el) { if (i !== cur) select(i); document.getElementById('shade')?.scrollIntoView(); return }
-    if (flying.current) return
-    setCur(i)
-    const top = el.getBoundingClientRect().top + scrollY
-    const s0 = scrollY, s1 = top + H
-    const a = slot(i), from = { x: lerp(a.x, 0, k), y: lerp(a.y, showY, k), r: lerp(a.r, 0, k), s: lerp(1, showS, k) }
-    const vA = top + from.y - s0, vB = top + showY - s1 // on-screen y at start / end
-    const drop = Math.max(0, H * 0.78 - (vA + vB) / 2) // dip towards the bottom of the screen on the way
-    const D = 1500, t0 = performance.now()
-    const io = (u: number) => (u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2)
-    // Drive the scroll ourselves. Plain scrollTo(x, y) works in every browser (older iPhone Safari rejects
-    // behavior: 'instant'); the page's CSS smooth scrolling is switched off while we do it.
-    const root = document.documentElement, prevBehavior = root.style.scrollBehavior
-    root.style.scrollBehavior = 'auto'
-    const finish = () => { flying.current = 0; root.style.scrollBehavior = prevBehavior; setFly(null) }
-    const step = (now: number) => {
-      try {
-        const u = Math.min(1, (now - t0) / D), e = io(u)
-        const sc = s0 + (s1 - s0) * io(clamp((u - 0.22) / 0.78))
-        window.scrollTo(0, sc)
-        const vy = lerp(vA, vB, e) + drop * Math.sin(Math.PI * u)
-        setFly({ i, x: lerp(from.x, 0, e), y: vy + sc - top, r: lerp(from.r, 0, e) + 10 * Math.sin(Math.PI * u), s: lerp(from.s, showS, e) })
-        if (u < 1) flying.current = requestAnimationFrame(step)
-        else finish()
-      } catch {
-        finish(); window.scrollTo(0, s1)
-      }
-    }
-    flying.current = requestAnimationFrame(step)
+  // Tap a bottle in the hero: it opens its own full-screen page (ShadePage) with a fly-in animation.
+  const [page, setPage] = useState<Origin | null>(null)
+  const btns = useRef<(HTMLButtonElement | null)[]>([])
+  const originOf = (i: number): Origin | null => {
+    const b = btns.current[i]; if (!b) return null
+    const r = b.getBoundingClientRect()
+    if (r.bottom < 0 || r.top > innerHeight) return null
+    return { i, cx: r.left + r.width / 2, cy: r.top + r.height / 2, w: Wh, r: slot(i).r }
   }
-  useEffect(() => () => cancelAnimationFrame(flying.current), [])
+  const open = (i: number) => { if (page) return; const o = originOf(i); if (o) { setCur(i); setPage(o) } }
   useEffect(() => {
     const k = (e: KeyboardEvent) => { if (p < 0.6) return; if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1) }
     addEventListener('keydown', k); return () => removeEventListener('keydown', k)
@@ -104,13 +79,10 @@ export default function Shades({ ready }: { ready: boolean }) {
     const a = slot(i)
     let b = { x: 0, y: showY, r: 0, s: showS }, o = 1
     if (i !== cur) { const side = i < cur ? -1 : 1; b = { x: side * vp.w * 0.8, y: showY, r: side * 12, s: showS * 0.85 }; o = 1 - k }
-    if (fly && fly.i === i) return {
-      transform: `translate(calc(-50% + ${fly.x}px), calc(-50% + ${fly.y}px)) rotate(${fly.r}deg) scale(${fly.s})`, zIndex: 9, transition: 'none',
-    }
     const off = intro === 0 ? vp.w * 0.75 + (n - i) * 60 : 0 // intro: start off-screen right
     return {
       transform: `translate(calc(-50% + ${lerp(a.x, b.x, k) + off}px), calc(-50% + ${lerp(a.y, b.y, k) - off * 0.15}px)) rotate(${lerp(a.r, b.r, k) + (intro === 0 ? 28 : 0)}deg) scale(${lerp(a.s, b.s, k)})`,
-      opacity: intro === 0 ? 0 : o, zIndex: i === cur && k > 0.02 ? 9 : 2 + i,
+      opacity: intro === 0 || page?.i === i ? 0 : o, zIndex: i === cur && k > 0.02 ? 9 : 2 + i,
       transition: reduced ? 'none' : intro === 1 ? `transform 1.1s cubic-bezier(.2,1.25,.35,1) ${i * 120}ms, opacity .35s ${i * 120}ms`
         : long ? 'transform .85s cubic-bezier(.7,0,.2,1), opacity .6s' : 'transform .12s linear, opacity .12s linear',
     }
@@ -184,11 +156,13 @@ export default function Shades({ ready }: { ready: boolean }) {
         </div>
       </section>
       <Lightbox idx={zoom} setIdx={setZoom} />
+      {page && <ShadePage from={page} reduced={reduced} home={originOf}
+        onClosed={(i, book) => { setPage(null); setCur(i); if (book) setTimeout(() => document.getElementById('book')?.scrollIntoView(), 60) }} />}
 
       {/* bottles: one layer across both sections so the chosen bottle can travel between them */}
       <div className="pointer-events-none absolute left-1/2 top-0 z-[5] h-0 w-0">
         {shades.map((b, i) => (
-          <button key={b.id} onClick={() => (p < 0.5 ? open(i) : select(i))} aria-label={`See ${b.name}`}
+          <button key={b.id} ref={(el) => { btns.current[i] = el }} onClick={() => (p < 0.5 ? open(i) : select(i))} aria-label={`See ${b.name}`}
             className="pointer-events-auto absolute left-0 top-0" style={{ width: Wh, ...bottleStyle(i) }} tabIndex={p < 0.5 || i === cur ? 0 : -1}>
             <span aria-hidden className="absolute bottom-[-3%] left-[10%] h-[7%] w-[80%]" style={{ opacity: 1 - k, background: 'radial-gradient(closest-side, rgba(73,51,44,.32), rgba(73,51,44,0))' }} />
             <img src={b.bottle} alt="" width={375} height={900} className={`w-full ${p < 0.05 ? 'bob' : ''} transition-transform duration-300 hover:-translate-y-1`} style={{ animationDelay: `${-i * 0.9}s` }} />
