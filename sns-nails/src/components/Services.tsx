@@ -70,7 +70,7 @@ export default function Services({ sel, setSel }: Props) {
         <p className="mx-auto mt-8 max-w-xl text-center text-[13px] italic text-ink/60" data-reveal>{priceNote}</p>
 
         <div className={`sticky bottom-20 z-30 mx-auto mt-8 max-w-xl transition duration-500 md:bottom-6 ${count ? 'opacity-100' : 'pointer-events-none translate-y-4 opacity-0'}`}>
-          <a href="#book" className="flex items-center justify-between gap-4 rounded-full bg-ink py-2 pl-6 pr-2 text-base shadow-2xl">
+          <a href="/book" className="flex items-center justify-between gap-4 rounded-full bg-ink py-2 pl-6 pr-2 text-base shadow-2xl">
             <span className="text-sm">{count} selected · est. <span className="text-lg font-bold">${total(sel)}</span></span>
             <span className="rounded-full bg-accent px-5 py-3 text-[13px] font-semibold text-base">Continue</span>
           </a>
