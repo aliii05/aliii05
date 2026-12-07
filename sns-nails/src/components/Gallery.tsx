@@ -43,10 +43,10 @@ export default function Gallery() {
           onClick={() => setIdx(null)} onTouchStart={(e) => (touch.current = e.touches[0].clientX)}
           onTouchEnd={(e) => { const dx = e.changedTouches[0].clientX - touch.current; if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1) }}>
           <Photo key={idx} src={gallery[idx].src} alt={gallery[idx].alt} eager sizes="100vw" className="rise max-h-[85vh] w-auto max-w-full rounded-2xl !object-contain" />
-          <button className="absolute right-4 top-4 h-12 w-12 rounded-full bg-ink/10 text-2xl text-ink" aria-label="Close" onClick={() => setIdx(null)}>×</button>
-          <button className="absolute left-3 top-1/2 h-12 w-12 -translate-y-1/2 rounded-full bg-ink/10 text-2xl text-ink" aria-label="Previous" onClick={(e) => { e.stopPropagation(); go(-1) }}>‹</button>
-          <button className="absolute right-3 top-1/2 h-12 w-12 -translate-y-1/2 rounded-full bg-ink/10 text-2xl text-ink" aria-label="Next" onClick={(e) => { e.stopPropagation(); go(1) }}>›</button>
-          <p className="absolute bottom-5 text-xs tracking-[.3em] text-ink/60">{idx + 1} / {gallery.length}</p>
+          <button className="absolute right-4 top-4 h-12 w-12 rounded-full bg-white/10 text-2xl text-white" aria-label="Close" onClick={() => setIdx(null)}>×</button>
+          <button className="absolute left-3 top-1/2 h-12 w-12 -translate-y-1/2 rounded-full bg-white/10 text-2xl text-white" aria-label="Previous" onClick={(e) => { e.stopPropagation(); go(-1) }}>‹</button>
+          <button className="absolute right-3 top-1/2 h-12 w-12 -translate-y-1/2 rounded-full bg-white/10 text-2xl text-white" aria-label="Next" onClick={(e) => { e.stopPropagation(); go(1) }}>›</button>
+          <p className="absolute bottom-5 text-xs tracking-[.3em] text-white/60">{idx + 1} / {gallery.length}</p>
         </div>
       )}
     </section>

@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
-import { business, gallery, shades } from '../config/site'
+import { gallery, shades } from '../config/site'
 import { useReducedMotion } from '../lib'
-import Stars from './Stars'
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v))
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
@@ -49,13 +48,14 @@ export default function Shades({ ready }: { ready: boolean }) {
   // geometry in px, relative to the top-centre of the wrapper (hero + shade section)
   const wide = vp.w >= 768
   const H = Math.max(vp.h, 780)
-  const W = Math.min(Math.max(66, vp.w * 0.19), 150) // bottle width
+  const Wh = wide ? Math.min(vp.w * 0.16, 230) : Math.min(vp.w * 0.28, 170) // hero bottle width (big)
+  const W = wide ? Math.min(vp.w * 0.15, 240) : vp.w * 0.31 // bottle width once it lands in the shade section
   const k = reduced ? (p > 0.5 ? 1 : 0) : ease(p)
   const showY = H * 1.5 + H * (wide ? 0 : -0.17)
-  const showS = wide ? 1.55 : 1.6
+  const showS = W / Wh
   const slot = (i: number) => {
     const c = i - (n - 1) / 2
-    return { x: c * 1.2 * W, y: H * (wide ? 0.82 : 0.86) + c * (wide ? 0.5 : 0.62) * W, r: c * 5, s: 1 }
+    return { x: c * (wide ? 1.15 : 0.92) * Wh, y: H * (wide ? 0.74 : 0.66) + c * (wide ? 0.4 : 0.5) * Wh, r: c * 5, s: 1 }
   }
   const bottleStyle = (i: number): CSSProperties => {
     const a = slot(i)
@@ -63,7 +63,7 @@ export default function Shades({ ready }: { ready: boolean }) {
     if (i !== cur) { const side = i < cur ? -1 : 1; b = { x: side * vp.w * 0.8, y: showY, r: side * 12, s: showS * 0.85 }; o = 1 - k }
     return {
       transform: `translate(calc(-50% + ${lerp(a.x, b.x, k)}px), calc(-50% + ${lerp(a.y, b.y, k)}px)) rotate(${lerp(a.r, b.r, k)}deg) scale(${lerp(a.s, b.s, k)})`,
-      opacity: o, zIndex: i === cur ? 3 : 2,
+      opacity: o, zIndex: i === cur && k > 0.02 ? 9 : 2 + i,
       transition: reduced ? 'none' : long ? 'transform .85s cubic-bezier(.7,0,.2,1), opacity .6s' : 'transform .12s linear, opacity .12s linear',
     }
   }
@@ -82,18 +82,8 @@ export default function Shades({ ready }: { ready: boolean }) {
           <div className="swirl-r absolute bottom-[-35%] right-[-25%] h-[80vmax] w-[80vmax] rounded-full bg-rose blur-[90px]" style={{ opacity: 0.16 }} />
         </div>
         {ready && (
-          <div className="absolute inset-x-0 top-[138px] px-4 text-center md:top-[120px]">
-            <p className="eyebrow rise" style={{ ['--d' as string]: '80ms' }}>SNS Nails · Kalkallo</p>
-            <h1 className="t-h1 rise mx-auto mt-3 max-w-[12ch] md:max-w-none" style={{ ['--d' as string]: '160ms' }}>Beauty at your <span className="accent">fingertips.</span></h1>
-            <p className="t-lede rise mx-auto mt-4 max-w-md text-[15px] md:text-[16px]" style={{ ['--d' as string]: '260ms' }}>Beautiful nails, personalised care and attention to every detail. Discover your next favourite nail design in Kalkallo.</p>
-            <div className="rise mx-auto mt-5 flex max-w-sm flex-col gap-2.5 sm:max-w-none sm:flex-row sm:justify-center" style={{ ['--d' as string]: '360ms' }}>
-              <a href="#book" className="btn-dark">Book an Appointment <span aria-hidden>→</span></a>
-              <a href="#services" className="btn-light">Explore Our Services</a>
-            </div>
-            <a href="#reviews" className="rise mt-4 inline-flex items-center gap-2 text-[13px] text-ink/70" style={{ ['--d' as string]: '440ms' }}>
-              <Stars className="text-accent" /> <b className="font-extrabold text-ink">{business.rating.toFixed(1)}</b> Google · {business.reviewsLabel} reviews
-            </a>
-            <p className="rise mt-3 text-[11px] font-semibold uppercase tracking-[.22em] text-ink/45" style={{ ['--d' as string]: '520ms' }}>Tap a bottle ↓</p>
+          <div className="absolute inset-x-0 top-[128px] px-4 text-center md:top-[110px]">
+            <h1 className="t-h1 rise mx-auto max-w-[12ch] md:max-w-none" style={{ ['--d' as string]: '120ms' }}>Beauty at your <span className="accent">fingertips.</span></h1>
           </div>
         )}
       </section>
@@ -141,9 +131,8 @@ export default function Shades({ ready }: { ready: boolean }) {
       <div className="pointer-events-none absolute left-1/2 top-0 z-[5] h-0 w-0">
         {shades.map((b, i) => (
           <button key={b.id} onClick={() => (p < 0.5 ? open(i) : select(i))} aria-label={`See ${b.name}`}
-            className="pointer-events-auto absolute left-0 top-0" style={{ width: W, ...bottleStyle(i) }} tabIndex={p < 0.5 || i === cur ? 0 : -1}>
+            className="pointer-events-auto absolute left-0 top-0" style={{ width: Wh, ...bottleStyle(i) }} tabIndex={p < 0.5 || i === cur ? 0 : -1}>
             <img src={b.bottle} alt="" width={389} height={838} className={`w-full ${p < 0.05 ? 'bob' : ''} transition-transform duration-300 hover:-translate-y-1`} style={{ animationDelay: `${-i * 0.9}s` }} />
-            <span className="mt-2 block text-[11px] font-semibold uppercase tracking-[.18em] text-ink/60 md:text-xs" style={{ opacity: 1 - k * 2 }}>{b.name}</span>
           </button>
         ))}
       </div>

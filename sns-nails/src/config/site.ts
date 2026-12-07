@@ -121,8 +121,8 @@ export const faqs = [
 
 /** SNS bottle renders (made in code) paired with the real client photo each shade matches. */
 export const shades = [
-  { id: 'pink', name: 'Milky pink', bottle: '/bottles/pink.webp', photo: 0, bg: '#4a2930', glow: '#E9AEB8', words: ['Hearts', 'Milky', 'pink', 'French'] },
-  { id: 'white', name: 'Soft white', bottle: '/bottles/white.webp', photo: 1, bg: '#3a312c', glow: '#F4F1EC', words: ['Almond', 'Soft', 'white', 'French'] },
-  { id: 'red', name: 'Festive red', bottle: '/bottles/red.webp', photo: 2, bg: '#3a0b14', glow: '#C21A33', words: ['Festive', 'Candy', 'red', 'Christmas'] },
-  { id: 'silver', name: 'Silver glitter', bottle: '/bottles/silver.webp', photo: 3, bg: '#2a2830', glow: '#DCDAE0', words: ['Sparkle', 'Silver', 'glitter', 'French'] },
+  { id: 'pink', name: 'Milky pink', bottle: '/bottles/pink.webp', photo: 0, bg: '#F3D7DB', glow: '#B4566A', words: ['Hearts', 'Milky', 'pink', 'French'] },
+  { id: 'white', name: 'Soft white', bottle: '/bottles/white.webp', photo: 1, bg: '#F1EBE6', glow: '#8C7466', words: ['Almond', 'Soft', 'white', 'French'] },
+  { id: 'red', name: 'Festive red', bottle: '/bottles/red.webp', photo: 2, bg: '#F1D2D5', glow: '#A3122A', words: ['Festive', 'Candy', 'red', 'Christmas'] },
+  { id: 'silver', name: 'Silver glitter', bottle: '/bottles/silver.webp', photo: 3, bg: '#E7E5EB', glow: '#6E6A7A', words: ['Sparkle', 'Silver', 'glitter', 'French'] },
 ]

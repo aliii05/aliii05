@@ -9,7 +9,7 @@ export default function Nav() {
   const [open, setOpen] = useState(false)
   useEffect(() => { document.body.style.overflow = open ? 'hidden' : '' }, [open])
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6">
+    <header className="fixed inset-x-0 top-0 z-50 bg-gradient-to-b from-base via-base/95 to-base/0 px-3 pb-3 pt-3 sm:px-6 md:bg-none md:pb-0">
       <nav aria-label="Main" className="pill mx-auto flex h-14 max-w-7xl items-center justify-between bg-base/60 pl-4 pr-2">
         <a href="#top" aria-label="SNS Nails home" className="w-20"><Logo /></a>
         <ul className="hidden items-center gap-8 text-[14px] font-medium md:flex">

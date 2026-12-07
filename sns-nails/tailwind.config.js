@@ -6,11 +6,11 @@ export default {
       // SNS palette on a dark editorial base. Brand hexes: ivory #FAF6F2, nude #E6D3CA,
       // dusty pink #D3A3AC, rose brown #A77C69, espresso #49332C.
       colors: {
-        base: '#130E0C',     // page background (deep espresso-black)
-        surface: '#211814',  // cards, panels
-        ink: '#FAF6F2',      // main text (ivory)
-        accent: '#D3A3AC',   // dusty pink: buttons, highlights
-        rose: '#C9A08F',     // labels / secondary accents (lifted rose brown for contrast)
+        base: '#F8EEEB',     // page background (soft blush)
+        surface: '#F1DFD9',  // cards, panels (nude pink)
+        ink: '#49332C',      // main text (espresso)
+        accent: '#A9606F',   // deep dusty pink: buttons, script accents (AA contrast)
+        rose: '#A77C69',     // labels / secondary accents (rose brown)
         nude: '#E6D3CA',
         espresso: '#49332C',
       },
