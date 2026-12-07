@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { business, gallery, shades } from '../config/site'
-import { stickers } from './Stickers'
 import { useReducedMotion } from '../lib'
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v))
@@ -79,13 +78,6 @@ export default function Shades({ ready }: { ready: boolean }) {
         : long ? 'transform .85s cubic-bezier(.7,0,.2,1), opacity .6s' : 'transform .12s linear, opacity .12s linear',
     }
   }
-  // stickers sit around the cascade (offsets in hero-bottle widths from a bottle slot)
-  // [x, y] in hero-bottle widths from the cascade centre; order: sparkle, heart, gem, brush, file
-  const stick = wide
-    ? [[-2.57, -1.25], [-0.57, -1.6], [0.59, -1.2], [2.43, -0.85], [-2.6, -0.11]]
-    : [[-1.37, -2.35], [1.37, -2.07], [0.78, -1.43], [-0.37, -2.07], [-1.28, 1.2]]
-  const cy = H * (wide ? 0.74 : 0.66)
-  const edge = vp.w / 2 - Math.max(46, Wh * (wide ? 0.36 : 0.42)) / 2 - 6
   const sz = Math.max(46, Wh * (wide ? 0.36 : 0.42))
   const s = shades[cur]
   const pill = (src: string, alt: string) => (
@@ -111,7 +103,7 @@ export default function Shades({ ready }: { ready: boolean }) {
               <div key={l} className="rise text-center md:text-left" style={{ ['--d' as string]: `${i * 90}ms` }}>
                 <dt className="sr-only">{l}</dt>
                 <dd className="num text-[26px] md:text-[34px]">{v}</dd>
-                <dd aria-hidden className="mt-1 text-[11px] font-semibold uppercase tracking-[.18em] text-ink/60">{l}</dd>
+                <dd aria-hidden className="mt-1 whitespace-nowrap text-[11px] font-bold uppercase tracking-[.12em] text-ink/65">{l}</dd>
               </div>
             ))}
           </dl>
@@ -162,15 +154,6 @@ export default function Shades({ ready }: { ready: boolean }) {
             <img src={b.bottle} alt="" width={375} height={900} className={`w-full ${p < 0.05 ? 'bob' : ''} transition-transform duration-300 hover:-translate-y-1`} style={{ animationDelay: `${-i * 0.9}s` }} />
           </button>
         ))}
-        {intro === 2 && k < 0.45 && stick.map(([fx, fy], j) => {
-          const x = Math.max(-edge, Math.min(edge, fx * Wh)), y = cy + fy * Wh
-          return (
-            <div key={j} aria-hidden className="pointer-events-none absolute left-0 top-0 z-20"
-              style={{ width: sz, height: sz, opacity: 1 - k * 2.4, transform: `translate(calc(-50% + ${x}px), calc(-50% + ${y - k * 160}px))` }}>
-              <div className="pop h-full w-full" style={{ ['--d' as string]: `${200 + j * 110}ms` }}>{stickers[j]}</div>
-            </div>
-          )
-        })}
       </div>
     </div>
   )
