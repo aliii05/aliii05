@@ -9,7 +9,7 @@ export default function Logo({ className = '', animate = false, tone = '#FAF6F2'
         className={animate ? 'draw fill-in' : ''}>SNS</text>
       <line x1="62" y1="112" x2="128" y2="112" stroke={accent} strokeWidth="1.2" className={animate ? 'draw' : ''} style={animate ? { animationDelay: '.4s' } : undefined} />
       <line x1="232" y1="112" x2="298" y2="112" stroke={accent} strokeWidth="1.2" className={animate ? 'draw' : ''} style={animate ? { animationDelay: '.4s' } : undefined} />
-      <text x="180" y="128" textAnchor="middle" fontFamily="'Pinyon Script', cursive" fontSize="50" fill={accent}
+      <text x="180" y="128" textAnchor="middle" fontFamily="'Great Vibes', cursive" fontSize="54" fill={accent}
         className={animate ? 'fill-in' : ''} style={animate ? { animationDelay: '.6s' } : undefined}>Nails</text>
     </svg>
   )

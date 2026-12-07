@@ -15,12 +15,18 @@ export default function Nav() {
         <ul className="hidden items-center gap-8 text-[14px] font-medium md:flex">
           {links.map(([l, h]) => <li key={h}><a href={h} className="text-ink/80 transition hover:text-accent">{l}</a></li>)}
         </ul>
-        <a href="#book" className="btn-dark hidden !min-h-[40px] !py-2 md:inline-flex">Book appointment <span aria-hidden>→</span></a>
+        <a href="#book" className="btn-dark hidden !min-h-[40px] !py-2 md:inline-flex">Book with us <span aria-hidden>→</span></a>
         <button className="relative grid h-10 w-10 place-items-center rounded-full bg-accent md:hidden" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => setOpen(!open)}>
           <span className={`absolute h-[1.5px] w-4 bg-base transition duration-300 ${open ? 'rotate-45' : '-translate-y-[3px]'}`} />
           <span className={`absolute h-[1.5px] w-4 bg-base transition duration-300 ${open ? '-rotate-45' : 'translate-y-[3px]'}`} />
         </button>
       </nav>
+      {/* quick links (phones): always visible, swipeable */}
+      <ul className={`mx-auto mt-2 flex max-w-7xl gap-2 overflow-x-auto pb-1 [scrollbar-width:none] md:hidden ${open ? 'invisible' : ''}`} aria-label="Quick links">
+        {[['Gallery', '#gallery'], ['Book with us', '#book'], ['Services', '#services'], ['Reviews', '#reviews'], ['Visit', '#visit'], ['FAQ', '#faq']].map(([l, h]) => (
+          <li key={h} className="shrink-0"><a href={h} className={`block rounded-full px-4 py-2 text-[13px] font-semibold backdrop-blur-xl ${h === '#book' ? 'bg-accent !text-[13px] text-base' : 'border border-ink/10 bg-base/70 text-ink/85'}`}>{l}</a></li>
+        ))}
+      </ul>
       <div className={`fixed inset-x-3 top-[4.5rem] overflow-hidden rounded-3xl border border-ink/10 bg-base/95 backdrop-blur-xl transition-all duration-500 md:hidden ${open ? 'max-h-[80vh] opacity-100' : 'pointer-events-none max-h-0 opacity-0'}`}>
         <ul className="flex flex-col gap-1 p-6">
           {[...links, ['Book appointment', '#book']].map(([l, h]) => (

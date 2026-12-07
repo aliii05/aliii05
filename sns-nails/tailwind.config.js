@@ -16,8 +16,8 @@ export default {
       },
       fontFamily: {
         sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'], // logo only
-        script: ['"Pinyon Script"', 'cursive'],              // logo only
+        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'], // logo "SNS" only
+        flourish: ['"Great Vibes"', 'cursive'],              // accent words (free, commercial-use)
       },
     },
   },

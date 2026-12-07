@@ -1,12 +1,13 @@
 import { business, hours } from '../config/site'
 import { fmtHour } from '../lib'
+import Logo from './Logo'
 
 export default function Footer() {
   const a = business.address
   return (
     <footer className="overflow-hidden px-4 pb-28 pt-16 sm:px-8 md:pb-10">
       <div className="mx-auto max-w-7xl">
-        <p aria-hidden className="t-mega select-none whitespace-nowrap">SNS Nails</p>
+        <Logo className="mx-auto block w-full max-w-[min(100%,880px)]" />
         <div className="mt-10 grid gap-8 text-sm sm:grid-cols-3">
           <div><p className="mb-3 font-semibold">Visit</p><p className="text-ink/70">{a.street}<br />{a.suburb} {a.state} {a.postcode}</p></div>
           <div><p className="mb-3 font-semibold">Explore</p>
