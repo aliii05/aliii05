@@ -39,7 +39,7 @@ export default function Shades({ ready }: { ready: boolean }) {
   // overlaps. The hero is the visible screen, or a little taller if the bottles need it.
   const titleBottom = wide ? 118 + Math.min(120, vp.w * 0.1) * 1.25 : 250
   const statsTop = titleBottom + (wide ? 18 : 10)
-  const Wh = 0.88 * (wide ? Math.min(vp.w * 0.16, 230) : Math.min(vp.w * 0.28, 170))
+  const Wh = wide ? Math.min(vp.w * 0.18, 270) : 0.88 * Math.min(vp.w * 0.28, 170)
   const dropY = wide ? 0.18 : 0.3 // diagonal drop per bottle, in bottle widths
   const half = 1.2 * Wh + 1.5 * dropY * Wh // half the cascade height
   const cy = statsTop + (wide ? 92 : 78) + half

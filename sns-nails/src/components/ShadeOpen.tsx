@@ -38,7 +38,7 @@ export default function ShadeOpen() {
   const wide = vw >= 768
   const H = Math.max(vh, 600)
   const fs = Math.min(vw * 0.15, H * 0.075)
-  const tw = wide ? Math.min(vw * 0.15, (H * 0.55) / 2.4, 240) : Math.min(vw * 0.38, (H - 124 - 120 - 14 - fs * 3.4) / 2.4)
+  const tw = wide ? Math.min(vw * 0.2, (H * 0.72) / 2.4, 320) : Math.min(vw * 0.38, (H - 124 - 120 - 14 - fs * 3.4) / 2.4)
   const th = tw * 2.4
   const top = 124 + Math.max(0, (H - 124 - 104 - (th + 14 + fs * 3.4)) / 2) // clear of the sticky menu chips and the bottom booking bar
   const cy = wide ? H * 0.5 : top + th / 2
