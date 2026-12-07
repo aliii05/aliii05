@@ -101,7 +101,7 @@ export default function Booking({ sel, setSel }: Props) {
           <div className="mt-8 flex flex-col items-stretch justify-between gap-5 border-t border-ink/10 pt-6 sm:flex-row sm:items-center">
             <div>
               <p className="eyebrow">Estimated total</p>
-              <p className="h-display mt-1 text-5xl" aria-live="polite">${est}<span className="ml-1 text-[16px] text-ink/50">AUD</span></p>
+              <p className="num mt-1 text-5xl" aria-live="polite">${est}<span className="ml-1 text-[16px] text-ink/50">AUD</span></p>
             </div>
             <button type="submit" className="btn-dark">Send request by SMS</button>
           </div>

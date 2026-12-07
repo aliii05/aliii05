@@ -55,7 +55,7 @@ export default function Shades({ ready }: { ready: boolean }) {
   const showS = wide ? 1.55 : 1.6
   const slot = (i: number) => {
     const c = i - (n - 1) / 2
-    return { x: c * 1.2 * W, y: H * (wide ? 0.74 : 0.8) + c * (wide ? 0.5 : 0.62) * W, r: c * 5, s: 1 }
+    return { x: c * 1.2 * W, y: H * (wide ? 0.82 : 0.86) + c * (wide ? 0.5 : 0.62) * W, r: c * 5, s: 1 }
   }
   const bottleStyle = (i: number): CSSProperties => {
     const a = slot(i)
@@ -110,7 +110,7 @@ export default function Shades({ ready }: { ready: boolean }) {
           <div className="swirl absolute left-[-25%] top-[-20%] h-[90vmax] w-[90vmax] rounded-full blur-[90px] transition-colors duration-[900ms]" style={{ backgroundColor: s.glow, opacity: 0.2 }} />
         </div>
         <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[28%] bg-gradient-to-b from-base to-transparent" />
-        <h2 key={s.id} className={`absolute inset-x-0 top-1/2 -translate-y-1/2 px-3 text-center text-[12.5vw] font-extrabold uppercase leading-[.95] tracking-[-.035em] transition-opacity duration-500 md:text-[min(6.2vw,6rem)] ${textOn ? 'opacity-100' : 'opacity-0'}`}
+        <h2 key={s.id} className={`absolute inset-x-0 top-1/2 -translate-y-1/2 px-3 text-center font-flourish text-[16vw] font-normal leading-[1.02] transition-opacity duration-500 md:text-[min(8vw,7.6rem)] ${textOn ? 'opacity-100' : 'opacity-0'}`}
           style={{ paddingTop: wide ? 0 : 'calc(var(--h) * 0.3)' }}>
           {[
             [s.words[0], pill(gallery[s.photo].src, gallery[s.photo].alt)],

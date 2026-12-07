@@ -15,14 +15,17 @@ body { @apply bg-base text-ink font-sans antialiased; font-weight: 400; overflow
 
 @layer components {
   .eyebrow { @apply font-sans text-[11px] font-semibold uppercase tracking-[.28em] text-rose; }
-  .h-display { @apply font-sans font-extrabold leading-[.95] tracking-[-.035em]; }
+  /* Titles: script (Great Vibes). Everything else: regular sans. */
+  .h-display { @apply font-flourish font-normal normal-case leading-[1.2] tracking-normal; }
+  .num { @apply font-sans font-semibold leading-none tracking-[-.03em]; }
   /* One type scale used everywhere */
-  .t-h1 { @apply h-display text-[clamp(2.6rem,7vw,5.6rem)]; }
+  .t-h1 { @apply h-display text-[clamp(3.1rem,10vw,7.5rem)]; }
   .t-mega { @apply h-display uppercase leading-[.82] tracking-[-.045em] text-[clamp(3.6rem,17vw,15rem)]; }
-  .t-h2 { @apply h-display text-[clamp(2.6rem,6vw,4.6rem)]; }
-  .t-h3 { @apply h-display text-4xl sm:text-5xl; }
+  .t-h2 { @apply h-display text-[clamp(3.2rem,8vw,6rem)]; }
+  .t-h3 { @apply h-display text-5xl sm:text-6xl; }
   .t-lede { @apply text-[16px] leading-relaxed text-ink/70; }
   .accent { @apply not-italic font-flourish font-normal normal-case tracking-normal text-accent; font-size: 1.18em; line-height: .8; }
+  .h-display .accent { font-size: 1em; line-height: inherit; }
   .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-[14px] font-semibold transition duration-300 min-h-[48px]; }
   .btn-dark { @apply btn bg-accent text-base hover:bg-ink; }
   .btn-light { @apply btn border border-ink/25 text-ink hover:border-ink hover:bg-ink hover:text-base; }

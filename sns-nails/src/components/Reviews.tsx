@@ -19,7 +19,7 @@ export default function Reviews() {
         <div data-reveal>
           <p className="eyebrow !text-accent">Kind words</p>
           <div className="mt-6 flex items-center justify-center gap-5">
-            <span className="h-display text-7xl sm:text-8xl">{business.rating.toFixed(1)}</span>
+            <span className="num text-7xl sm:text-8xl">{business.rating.toFixed(1)}</span>
             <span className="text-left text-sm text-ink/70"><Stars className="text-accent" /><span className="mt-1 block">on Google<br />from {business.reviewsLabel} reviews</span></span>
           </div>
         </div>
@@ -27,7 +27,7 @@ export default function Reviews() {
         <div className="relative mt-14 min-h-[260px] sm:min-h-[220px]" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} aria-live="polite" aria-roledescription="carousel">
           {reviews.map((r, n) => (
             <figure key={r.name} aria-hidden={n !== i} className={`absolute inset-0 transition-all duration-1000 ${n === i ? 'opacity-100 blur-0' : 'pointer-events-none translate-y-4 opacity-0 blur-sm'}`}>
-              <blockquote className="font-semibold tracking-[-.02em] text-[clamp(1.4rem,3.2vw,2.3rem)] leading-snug">“{r.text}”</blockquote>
+              <blockquote className="font-normal text-[clamp(1.25rem,2.8vw,2rem)] leading-snug">“{r.text}”</blockquote>
               <figcaption className="mt-8 text-lg font-semibold text-accent">{r.name}</figcaption>
             </figure>
           ))}

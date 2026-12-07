@@ -30,7 +30,7 @@ export default function Nav() {
       <div className={`fixed inset-x-3 top-[4.5rem] overflow-hidden rounded-3xl border border-ink/10 bg-base/95 backdrop-blur-xl transition-all duration-500 md:hidden ${open ? 'max-h-[80vh] opacity-100' : 'pointer-events-none max-h-0 opacity-0'}`}>
         <ul className="flex flex-col gap-1 p-6">
           {[...links, ['Book appointment', '#book']].map(([l, h]) => (
-            <li key={h}><a href={h} onClick={() => setOpen(false)} className="block py-2 text-3xl font-extrabold tracking-tight">{l}</a></li>
+            <li key={h}><a href={h} onClick={() => setOpen(false)} className="block py-1 font-flourish text-5xl">{l}</a></li>
           ))}
           <li className="mt-4"><a href={`tel:${business.phone}`} className="text-accent">{business.phoneDisplay}</a></li>
         </ul>

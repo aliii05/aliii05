@@ -28,7 +28,7 @@ export default function Services({ sel, setSel }: Props) {
                   <button className="flex w-full items-center justify-between gap-4 px-6 py-7 text-left sm:px-10" aria-expanded={isOpen} aria-controls={`cat-${c.id}`} onClick={() => setOpen(isOpen ? '' : c.id)}>
                     <span>
                       <span className="eyebrow block">{c.script}</span>
-                      <span className="t-h3 block">{c.title}</span>
+                      <span className="t-h3 mt-1 block">{c.title}</span>
                     </span>
                     <span aria-hidden className={`grid h-12 w-12 shrink-0 place-items-center rounded-full border border-ink/20 text-2xl transition duration-500 ${isOpen ? 'rotate-45 bg-ink text-base' : ''}`}>+</span>
                   </button>
