@@ -9,6 +9,7 @@ import Contact from './components/Contact'
 import Footer from './components/Footer'
 import StickyBook from './components/StickyBook'
 import Shades from './components/Shades'
+import ShadeOpen from './components/ShadeOpen'
 import Faq from './components/Faq'
 import { Selection, useReveal } from './lib'
 
@@ -24,6 +25,7 @@ export default function App() {
       <Nav />
       <main>
         <Shades ready={ready} />
+        <ShadeOpen />
         <Services sel={sel} setSel={setSel} />
         <Gallery />
         <Reviews />

@@ -35,17 +35,18 @@ export default function Shades({ ready }: { ready: boolean }) {
 
   // geometry in px, relative to the top-centre of the hero
   const wide = vp.w >= 768
-  // The hero is exactly the visible screen. The bottle cascade is sized to fit between the bottom of the
-  // title and the top of the ratings, so nothing ever overlaps, on phones or laptops.
-  const H = Math.max(vp.h, 600)
+  // Bottles are ~88% of the original hero size. Order top to bottom: title, ratings, bottle cascade, so nothing
+  // overlaps. The hero is the visible screen, or a little taller if the bottles need it.
   const titleBottom = wide ? 118 + Math.min(120, vp.w * 0.1) * 1.25 : 250
-  const statsTop = H - (wide ? 108 : 95)
-  const span = wide ? 3.6 : 3.9 // cascade height in bottle widths (bottle 2.4 + diagonal drop)
-  const Wh = Math.min(wide ? Math.min(vp.w * 0.16, 230) : Math.min(vp.w * 0.28, 170), (statsTop - titleBottom - 16) / span)
-  const cy = (titleBottom + statsTop) / 2
+  const statsTop = titleBottom + (wide ? 18 : 10)
+  const Wh = 0.88 * (wide ? Math.min(vp.w * 0.16, 230) : Math.min(vp.w * 0.28, 170))
+  const dropY = wide ? 0.18 : 0.3 // diagonal drop per bottle, in bottle widths
+  const half = 1.2 * Wh + 1.5 * dropY * Wh // half the cascade height
+  const cy = statsTop + (wide ? 92 : 78) + half
+  const H = Math.max(vp.h, 600, cy + half + 28)
   const slot = (i: number) => {
     const c = i - (n - 1) / 2
-    return { x: c * (wide ? 1.3 : 0.8) * Wh, y: cy + c * (wide ? 0.4 : 0.5) * Wh, r: c * 5 }
+    return { x: c * (wide ? 1.3 : 0.8) * Wh, y: cy + c * dropY * Wh, r: c * 5 }
   }
 
   const originOf = (i: number): Origin | null => {
@@ -81,9 +82,9 @@ export default function Shades({ ready }: { ready: boolean }) {
         </div>
       )}
       {intro === 2 && (
-        <dl className="absolute inset-x-0 flex justify-center gap-7 px-4 md:left-10 md:justify-start md:gap-10" style={{ top: H - (wide ? 100 : 78) }}>
+        <dl className="absolute inset-x-0 flex justify-center gap-7 px-4 md:gap-14" style={{ top: statsTop }}>
           {[[business.rating.toFixed(1), 'Google rating'], [business.reviewsLabel, 'Reviews'], ['7', 'Days a week']].map(([v, l], i) => (
-            <div key={l} className="rise text-center md:text-left" style={{ ['--d' as string]: `${i * 90}ms` }}>
+            <div key={l} className="rise text-center" style={{ ['--d' as string]: `${i * 90}ms` }}>
               <dt className="sr-only">{l}</dt>
               <dd className="num text-[26px] md:text-[34px]">{v}</dd>
               <dd aria-hidden className="mt-1 whitespace-nowrap text-[11px] font-bold uppercase tracking-[.12em] text-ink/65">{l}</dd>
