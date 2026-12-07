@@ -89,7 +89,7 @@ export default function Shades({ ready }: { ready: boolean }) {
   const showS = W / Wh
   const slot = (i: number) => {
     const c = i - (n - 1) / 2
-    return { x: c * (wide ? 1.15 : 0.8) * Wh, y: H * (wide ? 0.74 : 0.66) + c * (wide ? 0.4 : 0.5) * Wh, r: c * 5, s: 1 }
+    return { x: c * (wide ? 1.15 : 0.8) * Wh, y: (wide ? H * 0.74 : (H + 150) / 2) + c * (wide ? 0.4 : 0.5) * Wh, r: c * 5, s: 1 }
   }
   const bottleStyle = (i: number): CSSProperties => {
     const a = slot(i)
@@ -120,7 +120,7 @@ export default function Shades({ ready }: { ready: boolean }) {
       {/* HERO */}
       <section id="top" className="relative h-[var(--h)] bg-base">
         <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-          <div className="sun absolute inset-[-10%] blur-[22px]" style={{ background: 'repeating-linear-gradient(118deg, transparent 0 9%, rgba(73,51,44,.055) 9% 17%, transparent 17% 19%, rgba(73,51,44,.055) 19% 27%, transparent 27% 46%)' }} />
+          <div className="absolute inset-0" style={{ background: 'linear-gradient(118deg, transparent 6%, rgba(73,51,44,.05) 14%, rgba(73,51,44,.05) 24%, transparent 32%, transparent 36%, rgba(73,51,44,.045) 44%, rgba(73,51,44,.045) 54%, transparent 62%)' }} />
         </div>
         {ready && (
           <div className="absolute inset-x-0 top-[128px] px-4 text-center md:top-[110px]">
@@ -181,7 +181,7 @@ export default function Shades({ ready }: { ready: boolean }) {
         {shades.map((b, i) => (
           <button key={b.id} onClick={() => (p < 0.5 ? open(i) : select(i))} aria-label={`See ${b.name}`}
             className="pointer-events-auto absolute left-0 top-0" style={{ width: Wh, ...bottleStyle(i) }} tabIndex={p < 0.5 || i === cur ? 0 : -1}>
-            <span aria-hidden className="absolute bottom-[-2%] left-[18%] h-[5%] w-[64%] rounded-[50%] bg-ink/30 blur-[10px]" style={{ opacity: 1 - k }} />
+            <span aria-hidden className="absolute bottom-[-3%] left-[10%] h-[7%] w-[80%]" style={{ opacity: 1 - k, background: 'radial-gradient(closest-side, rgba(73,51,44,.32), rgba(73,51,44,0))' }} />
             <img src={b.bottle} alt="" width={375} height={900} className={`w-full ${p < 0.05 ? 'bob' : ''} transition-transform duration-300 hover:-translate-y-1`} style={{ animationDelay: `${-i * 0.9}s` }} />
           </button>
         ))}

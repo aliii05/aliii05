@@ -6,9 +6,8 @@
 html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; color-scheme: light; }
 section[id] { scroll-margin-top: 128px; }
 @media (min-width: 768px) { section[id] { scroll-margin-top: 88px; } }
-body { @apply bg-base text-ink font-sans antialiased; font-weight: 500; font-size-adjust: .5; font-variant-numeric: lining-nums; overflow-x: hidden; }
+body { @apply bg-base text-ink font-sans antialiased; font-weight: 400; overflow-x: hidden; }
 ::selection { background: #D9A9B4; color: #2B1D19; }
-.font-flourish, .font-serif svg, svg { font-size-adjust: none; }
 
 /* Subtle paper grain — a tiny inline SVG, no image request */
 .grain::before {
@@ -17,10 +16,10 @@ body { @apply bg-base text-ink font-sans antialiased; font-weight: 500; font-siz
 }
 
 @layer components {
-  .eyebrow { @apply font-sans text-[11px] font-bold uppercase tracking-[.28em] text-rose; }
+  .eyebrow { @apply font-sans text-[11px] font-semibold uppercase tracking-[.28em] text-rose; }
   /* Titles: script (Great Vibes). Everything else: regular sans. */
   .h-display { @apply font-flourish font-normal normal-case leading-[1.2] tracking-normal; }
-  .num { @apply font-sans font-semibold leading-none tracking-[-.01em]; }
+  .num { @apply font-sans font-semibold leading-none tracking-[-.03em]; }
   /* One type scale used everywhere */
   .t-h1 { @apply h-display text-[clamp(3.1rem,10vw,7.5rem)]; }
   .t-mega { @apply h-display uppercase leading-[.82] tracking-[-.045em] text-[clamp(3.6rem,17vw,15rem)]; }
@@ -84,10 +83,6 @@ body { @apply bg-base text-ink font-sans antialiased; font-weight: 500; font-siz
 @keyframes swirl { from { transform: rotate(0deg) translate3d(6%,0,0) scale(1); } 50% { transform: rotate(180deg) translate3d(6%,0,0) scale(1.15); } to { transform: rotate(360deg) translate3d(6%,0,0) scale(1); } }
 @media (prefers-reduced-motion: reduce) { .bob, .swirl, .swirl-r { animation: none !important; } }
 
-/* window-light shadow drifting across the hero */
-.sun { animation: sun 22s ease-in-out infinite alternate; }
-@keyframes sun { from { transform: translate3d(-4%,0,0) skewX(-4deg); } to { transform: translate3d(4%,0,0) skewX(4deg); } }
-@media (prefers-reduced-motion: reduce) { .sun { animation: none !important; } }
 /* photo viewer: grows out of the tapped thumbnail size */
 .zoom-in { animation: zoomIn .45s cubic-bezier(.2,.9,.3,1) both; }
 @keyframes zoomIn { from { opacity: 0; transform: scale(.55); } to { opacity: 1; transform: none; } }

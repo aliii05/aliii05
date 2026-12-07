@@ -15,8 +15,8 @@ export default {
         espresso: '#49332C',
       },
       fontFamily: {
-        sans: ['"Cormorant Garamond"', 'Georgia', 'serif'],      // all regular text (matches the logo)
-        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'], // logo "SNS" only
         flourish: ['"Great Vibes"', 'cursive'],              // accent words (free, commercial-use)
       },
     },
