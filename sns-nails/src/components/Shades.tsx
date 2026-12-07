@@ -109,8 +109,8 @@ export default function Shades({ ready }: { ready: boolean }) {
   const s = shades[cur]
   const pill = (idx: number, alt: string) => (
     <button type="button" onClick={() => setZoom(idx)} aria-label={`Enlarge photo: ${gallery[idx].alt}`}
-      className={`group mx-[.12em] inline-block h-[.8em] w-[1.6em] cursor-zoom-in overflow-hidden rounded-full align-[-.08em] ring-2 ring-ink/20 transition hover:ring-accent focus-visible:ring-accent active:scale-95 ${textOn ? 'pointer-events-auto' : ''}`}>
-      <img src={gallery[idx].src} alt={alt} className="h-full w-full object-cover transition duration-500 group-hover:scale-110" />
+      className={`group mx-[.12em] inline-block aspect-[3/4] h-[.98em] cursor-zoom-in overflow-hidden rounded-[.2em] align-[-.18em] ring-2 ring-ink/20 transition hover:ring-accent focus-visible:ring-accent active:scale-95 ${textOn ? 'pointer-events-auto' : ''}`}>
+      <img src={gallery[idx].src} alt={alt} className="h-full w-full object-cover" />
     </button>
   )
   const textOn = p > 0.55
