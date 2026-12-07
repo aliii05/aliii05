@@ -45,10 +45,33 @@ export default function Shades({ ready }: { ready: boolean }) {
 
   const select = (i: number) => { setLong(true); setCur(i); setTimeout(() => setLong(false), 900) }
   const go = (d: number) => select((cur + d + n) % n)
+  // Tap in the hero: the bottle drops down the screen and the page follows it into the shade section.
+  const [fly, setFly] = useState<{ i: number; x: number; y: number; r: number; s: number } | null>(null)
+  const flying = useRef(0)
   const open = (i: number) => {
-    if (i !== cur) select(i)
-    document.getElementById('shade')?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' })
+    const el = wrap.current
+    if (reduced || !el) { if (i !== cur) select(i); document.getElementById('shade')?.scrollIntoView(); return }
+    if (flying.current) return
+    setCur(i)
+    const top = el.getBoundingClientRect().top + scrollY
+    const s0 = scrollY, s1 = top + H
+    const a = slot(i), from = { x: lerp(a.x, 0, k), y: lerp(a.y, showY, k), r: lerp(a.r, 0, k), s: lerp(1, showS, k) }
+    const vA = top + from.y - s0, vB = top + showY - s1 // on-screen y at start / end
+    const drop = Math.max(0, H * 0.78 - (vA + vB) / 2) // dip towards the bottom of the screen on the way
+    const D = 1500, t0 = performance.now()
+    const io = (u: number) => (u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2)
+    const step = (now: number) => {
+      const u = Math.min(1, (now - t0) / D), e = io(u)
+      const sc = s0 + (s1 - s0) * io(clamp((u - 0.22) / 0.78))
+      scrollTo({ top: sc, behavior: 'instant' as ScrollBehavior })
+      const vy = lerp(vA, vB, e) + drop * Math.sin(Math.PI * u)
+      setFly({ i, x: lerp(from.x, 0, e), y: vy + sc - top, r: lerp(from.r, 0, e) + 10 * Math.sin(Math.PI * u), s: lerp(from.s, showS, e) })
+      if (u < 1) flying.current = requestAnimationFrame(step)
+      else { flying.current = 0; setFly(null) }
+    }
+    flying.current = requestAnimationFrame(step)
   }
+  useEffect(() => () => cancelAnimationFrame(flying.current), [])
   useEffect(() => {
     const k = (e: KeyboardEvent) => { if (p < 0.6) return; if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1) }
     addEventListener('keydown', k); return () => removeEventListener('keydown', k)
@@ -70,6 +93,9 @@ export default function Shades({ ready }: { ready: boolean }) {
     const a = slot(i)
     let b = { x: 0, y: showY, r: 0, s: showS }, o = 1
     if (i !== cur) { const side = i < cur ? -1 : 1; b = { x: side * vp.w * 0.8, y: showY, r: side * 12, s: showS * 0.85 }; o = 1 - k }
+    if (fly && fly.i === i) return {
+      transform: `translate(calc(-50% + ${fly.x}px), calc(-50% + ${fly.y}px)) rotate(${fly.r}deg) scale(${fly.s})`, zIndex: 9, transition: 'none',
+    }
     const off = intro === 0 ? vp.w * 0.75 + (n - i) * 60 : 0 // intro: start off-screen right
     return {
       transform: `translate(calc(-50% + ${lerp(a.x, b.x, k) + off}px), calc(-50% + ${lerp(a.y, b.y, k) - off * 0.15}px)) rotate(${lerp(a.r, b.r, k) + (intro === 0 ? 28 : 0)}deg) scale(${lerp(a.s, b.s, k)})`,
@@ -78,7 +104,6 @@ export default function Shades({ ready }: { ready: boolean }) {
         : long ? 'transform .85s cubic-bezier(.7,0,.2,1), opacity .6s' : 'transform .12s linear, opacity .12s linear',
     }
   }
-  const sz = Math.max(46, Wh * (wide ? 0.36 : 0.42))
   const s = shades[cur]
   const pill = (src: string, alt: string) => (
     <img src={src} alt={alt} className="mx-[.12em] inline-block h-[.8em] w-[1.6em] rounded-full object-cover align-[-.08em] ring-2 ring-ink/20" />
@@ -135,7 +160,7 @@ export default function Shades({ ready }: { ready: boolean }) {
             className={`pill absolute z-10 grid h-12 w-12 -translate-y-1/2 place-items-center text-2xl md:h-14 md:w-14 ${i ? 'right-3 md:right-10' : 'left-3 md:left-10'}`}
             style={{ top: `calc(50% + var(--h) * ${wide ? 0 : -0.17})` }}>{g}</button>
         ))}
-        <div className="absolute inset-x-0 bottom-[10.5rem] z-10 flex flex-col items-center gap-2 md:bottom-28" aria-hidden>
+        <div className="absolute inset-x-0 bottom-[9.4rem] z-10 flex flex-col items-center gap-2 md:bottom-28" aria-hidden>
           <div className="flex gap-1.5">{shades.map((b, i) => <span key={b.id} className={`h-1.5 rounded-full transition-all duration-500 ${i === cur ? 'w-7 bg-ink' : 'w-1.5 bg-ink/35'}`} />)}</div>
           <p className="text-[11px] font-semibold uppercase tracking-[.22em] text-ink/50 md:hidden">Swipe for the next shade</p>
         </div>
