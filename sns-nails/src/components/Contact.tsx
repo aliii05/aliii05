@@ -6,7 +6,7 @@ export default function Contact() {
   const order = [1, 2, 3, 4, 5, 6, 0]
   const a = business.address
   return (
-    <section id="visit" className="section bg-surface/35">
+    <section id="visit" className="section">
       <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-2">
         <div data-reveal>
           <p className="eyebrow">Visit the studio</p>

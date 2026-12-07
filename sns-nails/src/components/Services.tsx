@@ -11,7 +11,7 @@ export default function Services({ sel, setSel }: Props) {
   const count = Object.keys(sel).length
 
   return (
-    <section id="services" className="section bg-surface/35">
+    <section id="services" className="section">
       <div className="mx-auto max-w-5xl">
         <header className="text-center" data-reveal>
           <p className="eyebrow">The menu</p>

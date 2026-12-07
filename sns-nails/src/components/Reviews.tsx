@@ -14,7 +14,7 @@ export default function Reviews() {
   const go = (d: number) => setI((n) => (n + d + reviews.length) % reviews.length)
 
   return (
-    <section id="reviews" className="section overflow-hidden bg-surface text-ink">
+    <section id="reviews" className="section overflow-hidden text-ink">
       <div className="relative mx-auto max-w-4xl text-center">
         <div data-reveal>
           <p className="eyebrow !text-accent">Kind words</p>

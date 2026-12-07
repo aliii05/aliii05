@@ -77,10 +77,6 @@ export default function Shades({ ready }: { ready: boolean }) {
     <div ref={wrap} className="relative" style={{ overflowX: 'clip', ['--h' as string]: `${H}px`, ['--w' as string]: `${W}px` }}>
       {/* HERO */}
       <section id="top" className="relative h-[var(--h)] bg-base">
-        <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden opacity-60">
-          <div className="swirl absolute left-[-20%] top-[-25%] h-[90vmax] w-[90vmax] rounded-full bg-accent blur-[90px]" style={{ opacity: 0.22 }} />
-          <div className="swirl-r absolute bottom-[-35%] right-[-25%] h-[80vmax] w-[80vmax] rounded-full bg-rose blur-[90px]" style={{ opacity: 0.16 }} />
-        </div>
         {ready && (
           <div className="absolute inset-x-0 top-[128px] px-4 text-center md:top-[110px]">
             <h1 className="t-h1 rise mx-auto max-w-[12ch] md:max-w-none" style={{ ['--d' as string]: '120ms' }}>Beauty at your <span className="accent">fingertips.</span></h1>
@@ -89,17 +85,13 @@ export default function Shades({ ready }: { ready: boolean }) {
       </section>
 
       {/* SHADE SECTION: the tapped bottle lands here */}
-      <section id="shade" aria-label={`${s.name} shade`} className="relative h-[var(--h)] transition-colors duration-[900ms]" style={{ backgroundColor: s.bg }}
+      <section id="shade" aria-label={`${s.name} shade`} className="relative h-[var(--h)] bg-base"
         onTouchStart={(e) => { touch.current = [e.touches[0].clientX, e.touches[0].clientY] }}
         onTouchEnd={(e) => {
           const t0 = touch.current; touch.current = null; if (!t0) return
           const dx = e.changedTouches[0].clientX - t0[0], dy = e.changedTouches[0].clientY - t0[1]
           if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) go(dx < 0 ? 1 : -1)
         }}>
-        <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden opacity-60">
-          <div className="swirl absolute left-[-25%] top-[-20%] h-[90vmax] w-[90vmax] rounded-full blur-[90px] transition-colors duration-[900ms]" style={{ backgroundColor: s.glow, opacity: 0.2 }} />
-        </div>
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[28%] bg-gradient-to-b from-base to-transparent" />
         <h2 key={s.id} className={`absolute inset-x-0 top-1/2 -translate-y-1/2 px-3 text-center font-flourish text-[16vw] font-normal leading-[1.02] transition-opacity duration-500 md:text-[min(8vw,7.6rem)] ${textOn ? 'opacity-100' : 'opacity-0'}`}
           style={{ paddingTop: wide ? 0 : 'calc(var(--h) * 0.3)' }}>
           {[
