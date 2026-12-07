@@ -45,10 +45,10 @@ export default function Shades({ ready }: { ready: boolean }) {
           <h1 className="t-h1 rise mx-auto mt-3 max-w-[12ch] md:max-w-none" style={{ ['--d' as string]: '160ms' }}>Beauty at your <span className="accent">fingertips.</span></h1>
           <p className="t-lede rise mx-auto mt-4 max-w-md text-[15px] md:text-base" style={{ ['--d' as string]: '260ms' }}>Beautiful nails, personalised care and attention to every detail. Discover your next favourite nail design in Kalkallo.</p>
           <div className="rise mx-auto mt-5 flex max-w-sm flex-col gap-2.5 sm:max-w-none sm:flex-row sm:justify-center" style={{ ['--d' as string]: '360ms' }}>
-            <a href="/book" className="btn-dark">Book an Appointment <span aria-hidden>→</span></a>
-            <a href="/services" className="btn-light">Explore Our Services</a>
+            <a href="#book" className="btn-dark">Book an Appointment <span aria-hidden>→</span></a>
+            <a href="#services" className="btn-light">Explore Our Services</a>
           </div>
-          <a href="/#reviews" className="rise mt-4 inline-flex items-center gap-2 text-[13px] text-ink/70" style={{ ['--d' as string]: '440ms' }}>
+          <a href="#reviews" className="rise mt-4 inline-flex items-center gap-2 text-[13px] text-ink/70" style={{ ['--d' as string]: '440ms' }}>
             <Stars className="text-accent" /> <b className="font-extrabold text-ink">{business.rating.toFixed(1)}</b> Google · {business.reviewsLabel} reviews
           </a>
         </div>
@@ -86,7 +86,7 @@ export default function Shades({ ready }: { ready: boolean }) {
       {/* controls */}
       <div className={`absolute inset-x-0 bottom-24 z-10 flex justify-center gap-3 px-4 transition duration-500 md:bottom-10 ${s ? '' : 'pointer-events-none translate-y-6 opacity-0'}`}>
         <button ref={back} onClick={() => setActive(null)} className="btn-light" tabIndex={s ? 0 : -1}><span aria-hidden>←</span> All shades</button>
-        <a href="/book" className="btn-dark" tabIndex={s ? 0 : -1}>Book this look <span aria-hidden>→</span></a>
+        <a href="#book" className="btn-dark" tabIndex={s ? 0 : -1}>Book this look <span aria-hidden>→</span></a>
       </div>
     </section>
   )
