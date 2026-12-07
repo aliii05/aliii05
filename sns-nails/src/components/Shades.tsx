@@ -66,14 +66,15 @@ export default function Shades({ ready }: { ready: boolean }) {
   // geometry in px, relative to the top-centre of the wrapper (hero + shade section)
   const wide = vp.w >= 768
   const H = Math.max(vp.h, 780)
-  const Wh = wide ? Math.min(vp.w * 0.16, 230) : Math.min(vp.w * 0.28, 170) // hero bottle width (big)
+  const Hv = wide ? H : Math.min(H, vp.h) // visible hero height: title, bottles and ratings all fit on screen
+  const Wh = wide ? Math.min(vp.w * 0.16, 230) : Math.min(vp.w * 0.28, 170, (Hv - 345) / 3.9) // hero bottle width
   const W = wide ? Math.min(vp.w * 0.15, 240) : vp.w * 0.31 // bottle width once it lands in the shade section
   const k = reduced ? (p > 0.5 ? 1 : 0) : ease(p)
   const showY = H * 1.5 + H * (wide ? 0 : -0.17)
   const showS = W / Wh
   const slot = (i: number) => {
     const c = i - (n - 1) / 2
-    return { x: c * (wide ? 1.15 : 0.8) * Wh, y: (wide ? H * 0.74 : (H + 150) / 2) + c * (wide ? 0.4 : 0.5) * Wh, r: c * 5, s: 1 }
+    return { x: c * (wide ? 1.15 : 0.8) * Wh, y: (wide ? H * 0.74 : (Hv + 150) / 2) + c * (wide ? 0.4 : 0.5) * Wh, r: c * 5, s: 1 }
   }
   const bottleStyle = (i: number): CSSProperties => {
     const a = slot(i)
@@ -105,11 +106,14 @@ export default function Shades({ ready }: { ready: boolean }) {
         </div>
         {ready && (
           <div className="absolute inset-x-0 top-[128px] px-4 text-center md:top-[110px]">
-            <h1 className="t-h1 rise mx-auto max-w-[12ch] md:max-w-none" style={{ ['--d' as string]: '120ms' }}>Beauty at your <span className="accent">fingertips.</span></h1>
+            <h1 className="t-h1 mx-auto max-w-[12ch] md:max-w-none">
+              <span className="rise inline-block" style={{ ['--d' as string]: '100ms' }}>Beauty at your</span>{' '}
+              <span className="accent rise inline-block" style={{ ['--d' as string]: '450ms' }}>fingertips.</span>
+            </h1>
           </div>
         )}
         {intro === 2 && (
-          <dl className="absolute inset-x-0 bottom-5 flex justify-center gap-7 px-4 md:bottom-8 md:left-10 md:justify-start md:gap-10" style={{ opacity: 1 - k * 3 }}>
+          <dl className="absolute inset-x-0 flex justify-center gap-7 px-4 md:left-10 md:justify-start md:gap-10" style={{ opacity: 1 - k * 3, top: Hv - (wide ? 100 : 78) }}>
             {[[business.rating.toFixed(1), 'Google rating'], [business.reviewsLabel, 'Reviews'], ['7', 'Days a week']].map(([v, l], i) => (
               <div key={l} className="rise text-center md:text-left" style={{ ['--d' as string]: `${i * 90}ms` }}>
                 <dt className="sr-only">{l}</dt>
