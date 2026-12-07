@@ -70,3 +70,10 @@ body { @apply bg-base text-ink font-sans antialiased; font-weight: 400; }
   @keyframes fadeOnly { from { opacity: 0; } to { opacity: 1; } }
   [data-reveal] { transform: none; }
 }
+
+.bob { animation: bob 4.5s ease-in-out infinite; }
+@keyframes bob { 0%,100% { transform: translate3d(0,0,0); } 50% { transform: translate3d(0,-10px,0); } }
+.swirl { animation: swirl 26s linear infinite; }
+.swirl-r { animation: swirl 32s linear infinite reverse; }
+@keyframes swirl { from { transform: rotate(0deg) translate3d(6%,0,0) scale(1); } 50% { transform: rotate(180deg) translate3d(6%,0,0) scale(1.15); } to { transform: rotate(360deg) translate3d(6%,0,0) scale(1); } }
+@media (prefers-reduced-motion: reduce) { .bob, .swirl, .swirl-r { animation: none !important; } }

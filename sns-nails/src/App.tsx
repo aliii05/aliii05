@@ -9,7 +9,7 @@ import Booking from './components/Booking'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 import StickyBook from './components/StickyBook'
-import Statement from './components/Statement'
+import Shades from './components/Shades'
 import Faq from './components/Faq'
 import { Selection, useReveal } from './lib'
 
@@ -25,7 +25,7 @@ export default function App() {
       <Nav />
       <main>
         <Hero ready={ready} />
-        <Statement />
+        <Shades />
         <Services sel={sel} setSel={setSel} />
         <Gallery />
         <Reviews />

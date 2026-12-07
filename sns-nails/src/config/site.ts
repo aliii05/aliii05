@@ -110,7 +110,6 @@ export const gallery = [
 ]
 
 // Short statements shown large under the hero.
-export const statements = ['Beautiful nails', 'Personalised care', 'Every detail', 'Kalkallo']
 
 // FAQ — facts only (from the details above). Edit freely.
 export const faqs = [
@@ -121,3 +120,11 @@ export const faqs = [
   { q: 'Where are you?', a: '30 Stilt St, Kalkallo VIC 3064. Tap Get Directions below for a map.' },
 ]
 
+
+/** SNS bottle renders (made in code) paired with the real client photo each shade matches. */
+export const shades = [
+  { id: 'pink', name: 'Milky pink', bottle: '/bottles/pink.webp', photo: 0, bg: '#4a2930', glow: '#E9AEB8', words: ['Hearts', 'Milky', 'pink', 'French'] },
+  { id: 'white', name: 'Soft white', bottle: '/bottles/white.webp', photo: 1, bg: '#3a312c', glow: '#F4F1EC', words: ['Almond', 'Soft', 'white', 'French'] },
+  { id: 'red', name: 'Festive red', bottle: '/bottles/red.webp', photo: 2, bg: '#3a0b14', glow: '#C21A33', words: ['Festive', 'Candy', 'red', 'Christmas'] },
+  { id: 'silver', name: 'Silver glitter', bottle: '/bottles/silver.webp', photo: 3, bg: '#2a2830', glow: '#DCDAE0', words: ['Sparkle', 'Silver', 'glitter', 'French'] },
+]
