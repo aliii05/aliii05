@@ -98,15 +98,13 @@ export const reviews = [
 ]
 
 // Genuine salon photographs (originals, unaltered). Hero and gallery use different photos so nothing repeats.
-export const heroPhotos = [
-  { src: '/gallery/hero-1.webp', alt: 'Long coffin nails with nude base, black French tips and hand-painted white flowers' },
-  { src: '/gallery/hero-2.webp', alt: 'Short dusty-pink square nails with hand-painted white script initials' },
-]
 export const gallery = [
   { src: '/gallery/g1.webp', alt: 'Short square white French tips with hand-painted pink and red hearts' },
   { src: '/gallery/g2.webp', alt: 'Almond nails with a classic white French tip' },
   { src: '/gallery/g3.webp', alt: 'Almond Christmas set: red glitter French, candy-cane stripes and reindeer accents' },
   { src: '/gallery/g4.webp', alt: 'Almond white French tips outlined in silver glitter' },
+  { src: '/gallery/hero-1.webp', alt: 'Long coffin nails with nude base, black French tips and hand-painted white flowers' },
+  { src: '/gallery/hero-2.webp', alt: 'Short dusty-pink square nails with hand-painted white script initials' },
 ]
 
 // Short statements shown large under the hero.

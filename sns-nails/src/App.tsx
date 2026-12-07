@@ -1,7 +1,6 @@
 import { useCallback, useState } from 'react'
 import Loader from './components/Loader'
 import Nav from './components/Nav'
-import Hero from './components/Hero'
 import Services from './components/Services'
 import Gallery from './components/Gallery'
 import Reviews from './components/Reviews'
@@ -24,8 +23,7 @@ export default function App() {
       <Loader onDone={done} />
       <Nav />
       <main>
-        <Hero ready={ready} />
-        <Shades />
+        <Shades ready={ready} />
         <Services sel={sel} setSel={setSel} />
         <Gallery />
         <Reviews />

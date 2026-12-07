@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
-import { gallery, shades } from '../config/site'
+import { business, gallery, shades } from '../config/site'
+import Stars from './Stars'
 
 /** Tap a bottle: the others drop away, it flies to the centre of a big statement built around its real client photo. */
-export default function Shades() {
+export default function Shades({ ready }: { ready: boolean }) {
   const [active, setActive] = useState<number | null>(null)
   const [wide, setWide] = useState(false)
   const back = useRef<HTMLButtonElement>(null)
@@ -20,34 +21,45 @@ export default function Shades() {
   const s = active === null ? null : shades[active]
   const bottleStyle = (i: number): CSSProperties => {
     const rowX = `calc(-50% + ${(i - 1.5) * 1.2} * var(--w))`
-    if (active === null) return { transform: `translate(${rowX}, calc(-50% + 9svh))`, opacity: 1, transitionDelay: `${i * 60}ms` }
-    if (active === i) return { transform: `translate(-50%, calc(-50% + ${wide ? 0 : -16}svh)) scale(${wide ? 1.55 : 1.6})`, opacity: 1, zIndex: 2 }
-    return { transform: `translate(${rowX}, calc(-50% + 70svh))`, opacity: 0, transitionDelay: `${Math.abs(i - active) * 50}ms` }
+    if (active === null) return { transform: `translate(${rowX}, calc(-50% + var(--h) * ${wide ? 0.2 : 0.25}))`, opacity: 1, transitionDelay: `${i * 60}ms` }
+    if (active === i) return { transform: `translate(-50%, calc(-50% + var(--h) * ${wide ? 0 : -0.17})) scale(${wide ? 1.55 : 1.6})`, opacity: 1, zIndex: 2 }
+    return { transform: `translate(${rowX}, calc(-50% + var(--h) * 0.7))`, opacity: 0, transitionDelay: `${Math.abs(i - active) * 50}ms` }
   }
   const pill = (src: string, alt: string) => (
     <img src={src} alt={alt} className="mx-[.12em] inline-block h-[.8em] w-[1.6em] rounded-full object-cover align-[-.08em] ring-2 ring-ink/20" />
   )
 
   return (
-    <section id="shades" aria-label="Find your shade" className="relative h-[100svh] min-h-[640px] overflow-hidden transition-colors duration-[900ms]"
-      style={{ backgroundColor: s ? s.bg : '#130E0C', ['--w' as string]: 'clamp(66px, 19vw, 150px)' }}>
+    <section id="top" className="relative h-[var(--h)] overflow-hidden transition-colors duration-[900ms]"
+      style={{ backgroundColor: s ? s.bg : '#130E0C', ['--w' as string]: 'clamp(66px, 19vw, 150px)', ['--h' as string]: 'max(100svh, 780px)' }}>
       {/* slow paint swirl */}
       <div aria-hidden className="pointer-events-none absolute inset-0 opacity-60">
         <div className="swirl absolute left-[-20%] top-[-25%] h-[90vmax] w-[90vmax] rounded-full blur-[90px] transition-colors duration-[900ms]" style={{ backgroundColor: s ? s.glow : '#D3A3AC', opacity: 0.22 }} />
         <div className="swirl-r absolute bottom-[-35%] right-[-25%] h-[80vmax] w-[80vmax] rounded-full blur-[90px] transition-colors duration-[900ms]" style={{ backgroundColor: s ? s.glow : '#A77C69', opacity: 0.18 }} />
       </div>
 
-      {/* intro */}
-      <div className={`absolute inset-x-0 top-[13%] px-4 text-center transition duration-500 ${s ? 'pointer-events-none -translate-y-6 opacity-0' : ''}`}>
-        <p className="eyebrow">The SNS polish bar</p>
-        <h2 className="t-h2 mt-3">Find your <span className="accent">shade</span></h2>
-        <p className="t-lede mx-auto mt-3 max-w-xs">Tap a bottle to see the real set it inspired.</p>
-      </div>
+      {/* intro (hero copy) */}
+      {ready && (
+        <div className={`absolute inset-x-0 top-[92px] px-4 text-center transition duration-500 md:top-[120px] ${s ? 'pointer-events-none -translate-y-6 opacity-0' : ''}`} aria-hidden={!!s}>
+          <p className="eyebrow rise" style={{ ['--d' as string]: '80ms' }}>SNS Nails · Kalkallo</p>
+          <h1 className="t-h1 rise mx-auto mt-3 max-w-[12ch] md:max-w-none" style={{ ['--d' as string]: '160ms' }}>Beauty at your <span className="accent">fingertips.</span></h1>
+          <p className="t-lede rise mx-auto mt-4 max-w-md text-[15px] md:text-base" style={{ ['--d' as string]: '260ms' }}>Beautiful nails, personalised care and attention to every detail. Discover your next favourite nail design in Kalkallo.</p>
+          <div className="rise mx-auto mt-5 flex max-w-sm flex-col gap-2.5 sm:max-w-none sm:flex-row sm:justify-center" style={{ ['--d' as string]: '360ms' }}>
+            <a href="#book" className="btn-dark">Book an Appointment <span aria-hidden>→</span></a>
+            <a href="#services" className="btn-light">Explore Our Services</a>
+          </div>
+          <a href="#reviews" className="rise mt-4 inline-flex items-center gap-2 text-[13px] text-ink/70" style={{ ['--d' as string]: '440ms' }}>
+            <Stars className="text-accent" /> <b className="font-extrabold text-ink">{business.rating.toFixed(1)}</b> Google · {business.reviewsLabel} reviews
+          </a>
+        </div>
+      )}
+      <p className={`absolute inset-x-0 z-[1] text-center text-[11px] font-semibold uppercase tracking-[.22em] text-ink/45 transition-opacity duration-500 ${s ? 'opacity-0' : ''}`}
+        style={{ top: `calc(50% + var(--h) * ${wide ? 0.2 : 0.25} + var(--w) * 1.25 + 26px)` }}>Tap a bottle ↑</p>
 
       {/* statement around the chosen bottle */}
       {s && (
         <h3 key={s.id} className="absolute inset-x-0 top-1/2 -translate-y-1/2 px-3 text-center text-[12.5vw] font-extrabold uppercase leading-[.95] tracking-[-.035em] md:text-[min(6.2vw,6rem)]"
-          style={{ paddingTop: wide ? 0 : '30svh' }}>
+          style={{ paddingTop: wide ? 0 : 'calc(var(--h) * 0.3)' }}>
           {[
             [s.words[0], pill(gallery[s.photo].src, gallery[s.photo].alt)],
             [s.words[1], <span style={{ color: s.glow }}>{s.words[2]}</span>],
