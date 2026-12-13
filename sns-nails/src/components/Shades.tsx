@@ -2,6 +2,9 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { business, shades } from '../config/site'
 import { useReducedMotion } from '../lib'
 import ShadePage, { type Origin } from './ShadePage'
+import SmartVideo from './SmartVideo'
+
+const nailClip = { desktop: '/media/nails-cuts.mp4', mobile: '/media/nails-cuts-sm.mp4', poster: '/media/nails-cuts.jpg' }
 
 /**
  * Hero: a diagonal cascade of SNS bottles that fly in on load, the title and the ratings.
@@ -43,7 +46,10 @@ export default function Shades({ ready }: { ready: boolean }) {
   const dropY = wide ? 0.18 : 0.3 // diagonal drop per bottle, in bottle widths
   const half = 1.2 * Wh + 1.5 * dropY * Wh // half the cascade height
   const cy = statsTop + (wide ? 92 : 78) + half
-  const H = Math.max(vp.h, 600, cy + half + 28)
+  // Nail-design clip sits under the bottle cascade, inside the hero.
+  const cardW = Math.min(vp.w - 48, wide ? 380 : 330)
+  const cardTop = cy + half + 28
+  const H = Math.max(vp.h, 600, cardTop + cardW + 56)
   const slot = (i: number) => {
     const c = i - (n - 1) / 2
     return { x: c * (wide ? 1.3 : 0.8) * Wh, y: cy + c * dropY * Wh, r: c * 5 }
@@ -111,6 +117,17 @@ export default function Shades({ ready }: { ready: boolean }) {
           </button>
         ))}
       </div>
+
+      {intro === 2 && (
+        <div className="absolute inset-x-0 flex justify-center" style={{ top: cardTop }}>
+        <figure className="rise m-0 text-center" style={{ width: cardW, ['--d' as string]: '300ms' }}>
+          <div className="overflow-hidden rounded-3xl bg-surface shadow-[0_18px_40px_-18px_rgba(73,51,44,.45)]" style={{ width: cardW, height: cardW }}>
+            <SmartVideo v={nailClip} className="block h-full w-full object-cover" />
+          </div>
+          <figcaption className="mt-3 text-[11px] font-bold uppercase tracking-[.12em] text-ink/65">Every set, its own · concept preview</figcaption>
+        </figure>
+        </div>
+      )}
 
       {page && <ShadePage from={page} reduced={reduced} home={originOf}
         onClosed={(_, book) => { setPage(null); if (book) setTimeout(() => document.getElementById('book')?.scrollIntoView(), 60) }} />}
